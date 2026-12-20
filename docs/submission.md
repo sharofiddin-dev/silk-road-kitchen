@@ -41,6 +41,6 @@ npm run web
 - eClass'ga GitHub repo havolasi va ilova skrinshotini yuboring.
 - App Store/Google Play nashri bu lab uchun talab qilinmagan.
 
-Hozirgi holat: 5-bosqich kodi tayyor, paketlar o?rnatilgan, 44 test, TypeScript
-va web export o?tdi. Brauzer click/reload va native sinovlar, chizmalar, skrinshot
-va GitHub/eClass topshirish ishlari qolgan. Bu fayl topshirildi degan da?vo emas.
+Hozirgi holat: 5-bosqich kodi tayyor, paketlar o'rnatilgan, 44 test, TypeScript
+va web export o'tdi. Brauzer click/reload va native sinovlar, chizmalar, skrinshot
+va GitHub/eClass topshirish ishlari qolgan. Bu fayl topshirildi degan da'vo emas.

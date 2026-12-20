@@ -59,7 +59,7 @@ Use fake storage and a fixed clock for these cases:
 No unobserved browser/native result should be marked passed. Passing this phase's
 source tests alone does not establish the full lab submission is complete.
 
-## Actual results ? 2026-12-20
+## Actual results - 2026-12-20
 
 - Installed: AsyncStorage 2.2.0, React Native 0.86.3, Reanimated 4.5.1,
   Worklets 0.10.1. Package lockfile is updated.
