@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+.expo-bootstrap/
+.npm-cache/
+dist/
+web-build/
+*.tsbuildinfo
+npm-debug.log*
+.env
+.env.*
+!.env.example
+.DS_Store

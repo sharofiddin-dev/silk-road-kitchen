@@ -1,0 +1,43 @@
+import { Pressable, StyleSheet, Text } from 'react-native';
+
+import { colors } from '../theme';
+
+type Props = {
+  label: string;
+  onPress: () => void;
+  secondary?: boolean;
+};
+
+export function ActionButton({ label, onPress, secondary = false }: Props) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.button,
+        secondary && styles.secondary,
+        pressed && styles.pressed,
+      ]}>
+      <Text style={[styles.label, secondary && styles.secondaryLabel]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  button: {
+    minHeight: 56,
+    paddingVertical: 17,
+    paddingHorizontal: 20,
+    borderRadius: 16,
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: colors.primary,
+  },
+  secondary: { backgroundColor: 'transparent', borderColor: colors.primary },
+  pressed: { opacity: 0.75 },
+  label: { fontSize: 18, fontWeight: '600', color: colors.white, textAlign: 'center' },
+  secondaryLabel: { color: colors.primary },
+});

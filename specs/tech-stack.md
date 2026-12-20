@@ -1,0 +1,86 @@
+# Tech Stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| Language | TypeScript | Types catch mistakes early, and the agent writes better code with them |
+| Framework | React Native with **Expo** | One codebase for Android and iPhone (Aziza's requirement) |
+| Navigation | Expo Router (file-based, tabs) | Comes with the default Expo template |
+| Data | Bundled mock menu items and tables in TypeScript files | Repeatable local demonstration, no server |
+| Saving bookings | `@react-native-async-storage/async-storage` | Keep bookings after restarting the app |
+| Styling | React Native `StyleSheet` | Simple shared colours and large controls |
+
+## Interface decisions
+
+- User-facing language: Uzbek (Latin script).
+- Background: cream `#FFF8ED`; primary: dark green `#184D3B`;
+  main text: `#182D24`; secondary text: `#526258`; white on primary buttons.
+- Buttons are at least 56 logical pixels high with text at least 18 points.
+- Body text is at least 16 points; allow system text scaling and scrolling.
+- Every input has a visible label; errors are written in text, not colour alone.
+- Prices are whole UZS values, displayed consistently, for example `45 000 so'm`.
+- Restaurant hours in the lab's example are 11:00–23:00 daily. Treat these as
+  prototype data, not verified real restaurant hours.
+- Photos must be bundled locally, with a source recorded. A neutral placeholder
+  may be used during development and must be labelled in review notes.
+
+## Dependency policy
+
+Use the standard Expo template dependencies for Expo Router and platform support.
+Use AsyncStorage when the persistence phase begins. Do not add UI kits, state
+management, date-picker or testing libraries without first asking the user.
+Choose package versions compatible with the generated Expo SDK and retain the
+lockfile. Consult https://docs.expo.dev/llms.txt before implementing Expo APIs.
+
+Current setup exception (2026-12-20): registry access prevented scaffolding.
+The minimal package manifest uses versions from the official default template;
+the source has been written but packages are not installed and no lockfile
+exists yet. Run `npm install` and `npx expo install --check` when registry access
+is available, then perform the feature validation. Do not treat compatibility
+as verified until those commands and TypeScript checks pass.
+
+Update after user installation: packages and lockfile now exist, and TypeScript
+and web export pass. Expo's offline check expects React Native 0.86.3 instead of
+the installed 0.86.2; reanimated/worklets also have a transitive peer mismatch.
+Native compatibility has not been validated. See the feature validation log.
+
+## Data model
+The planned model is documented in `docs/uml/design-guide.md`. Its Mermaid
+diagram is a drawing guide; the hand-drawn photos required by the lab are pending.
+IDs below are local string IDs. Use TypeScript types and small functions rather
+than an inheritance hierarchy.
+
+| Type | Fields / operations |
+|---|---|
+| Customer | id, name, phone |
+| Table | id, number, seats; isFree(date, time) |
+| Booking | id, reference, customerId, tableId, date, time, guests, status; confirm(), cancel() |
+| PreOrder | id, bookingId, items; total(), cookingStart(bookingDateTime) |
+| OrderItem | menuItemId, quantity; subtotal() |
+| MenuItem | id, name, description, category, priceUZS, preparationMinutes, image |
+
+- Booking status is `requested`, `confirmed` or `cancelled`.
+- Store dates as `YYYY-MM-DD`, times as `HH:mm`, money as whole-number UZS.
+- MVP uses the device's local date/time; a restaurant timezone policy is needed
+  before use outside the classroom. Test with the device set to Tashkent time.
+- A booking has zero or one pre-order; a pre-order owns one or more order items.
+- Subtotal = menu price × quantity; total = sum of subtotals.
+- For the demo, dishes can cook in parallel: cooking start = arrival minus the
+  longest preparation time. This models a schedule, not kitchen capacity.
+- The two-hour pre-order deadline is separate from preparation duration.
+- Kitchen notification is an on-device demo ticket, never a real delivery claim.
+- Persist customer data only as needed for local bookings; do not log phone numbers.
+
+## Decisions to resolve before Phase 3
+
+Ask the user about booking duration, slot spacing, sample table capacities,
+phone validation and alternative-slot selection before writing that feature's
+spec. Do not implement overlapping availability with an invented duration.
+Agree on sample menu prices and preparation times before Phase 2.
+
+## Running the app
+- `npx expo start`, then scan the QR code with the Expo Go app,
+  or press `w` to open the app in a web browser.
+
+## What we are not using
+- No backend server or database in the first version
+- No payment SDK, authentication provider, external restaurant API or analytics

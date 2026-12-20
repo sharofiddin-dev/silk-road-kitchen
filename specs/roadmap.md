@@ -1,0 +1,65 @@
+# Roadmap
+
+Phases are small: each one is a slice of the app that can be built, checked
+and merged on its own.
+
+## Working agreement and current state
+
+- Phase 1 source and minimal Expo configuration are written. Packages are installed;
+  TypeScript and web export pass. The user accepted the web app and requested
+  Phase 2. Native checks and the restaurant photo remain open; full cross-platform
+  Phase 1 acceptance is pending. Phase 2 specification questions have been sent;
+  its implementation has not started.
+- Constitution and drawing guides were prepared on 2026-12-20 using the
+  recommended options after the user asked to continue.
+- Hand-drawn design photos remain pending. Guides are under `docs/`.
+- Before coding a phase, create and review its plan, requirements and validation;
+  obtain the user's approval of those existing files.
+- Use a separate branch for each phase. Validate before marking it complete.
+- Keep future phases unimplemented while working on the current phase.
+
+## Phase 1 — Home screen
+- [x] Review `specs/2026-12-20-home-screen/` and approve it before coding
+- [ ] Create the Expo TypeScript app while preserving the starter documents
+- [ ] Remove the example code of the Expo template (`npm run reset-project`)
+- [ ] Tab bar with Home, Menu and My Bookings
+- [ ] Home screen as in `docs/wireframes/`: restaurant name, photo, opening
+      hours, "Book a table" and "View menu" buttons
+- [ ] Uzbek text, shared colours, large buttons and honest later-phase placeholders
+- [ ] TypeScript, web export and manual navigation checks; report device checks
+
+## Phase 2 — Menu
+- [ ] Mock data for menu items, following the `MenuItem` class
+- [ ] Menu screen grouped by category, with photo, name and price in UZS
+- [ ] Dish details screen
+
+## Phase 3 — Book a table
+- [ ] Agree booking duration, slot intervals, table data and phone validation
+- [ ] Write and approve this phase's three feature spec files
+- [ ] Build date, time, guests, customer name and phone inputs
+- [ ] Implement mock BookingService and capacity/availability checks
+- [ ] Follow sequence diagram branches for available and unavailable tables
+- [ ] Offer another time and allow retry without losing other form entries
+- [ ] Create a confirmed booking with a unique local reference, without pre-order
+- [ ] Validate past times, invalid inputs, capacity and occupied slots
+
+## Phase 4 — Pre-order
+- [ ] Write and approve this phase's three feature spec files
+- [ ] Add and remove dishes, change positive integer quantities, show UZS total
+- [ ] Keep pre-order optional; require at least one item when one is attached
+- [ ] Enforce the two-hour deadline at entry and again at confirmation
+- [ ] Create the booking and pre-order together without partial saved records
+- [ ] Generate a local kitchen ticket with quantities and cooking start time
+- [ ] Show confirmation summary and validate the Friday 19:00 lab scenario
+
+## Phase 5 — My Bookings
+- [ ] Write and approve this phase's three feature spec files
+- [ ] Add AsyncStorage persistence with loading and storage-error states
+- [ ] Display saved bookings and their references, status and dish summaries
+- [ ] Show a helpful empty state and a route to booking
+- [ ] Cancel a booking and release its table in the local availability model
+- [ ] Validate persistence after restart, cancellation and failed storage writes
+- [ ] Run the full lab scenario on Android and iPhone; record actual results
+- [ ] Add required hand-drawn photos, app screenshot and GitHub submission link
+
+Later (not planned yet): online payment, reviews, loyalty points.
