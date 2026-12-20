@@ -6,6 +6,9 @@ Image amendment approved after Menu review: replace the Home placeholder with
 a locally bundled AI-generated sample restaurant interior. It does not depict
 the real restaurant. Provenance and prompt: `../../assets/images/README.md`.
 
+User-requested sizing update: use the 960×640 JPEG derivative, 220 px high with
+responsive width and centered cropping.
+
 ## Context
 
 Follow `../mission.md`, `../tech-stack.md`, `../roadmap.md` and

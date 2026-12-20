@@ -10,6 +10,6 @@ export function DishImage({ label, source, large = false }: Props) {
 }
 
 const styles = StyleSheet.create({
-  image: { width: '100%', aspectRatio: 1.5, borderRadius: 18 },
-  large: { borderRadius: 24 },
+  image: { width: '100%', height: 156, borderRadius: 18 },
+  large: { height: 240, borderRadius: 24 },
 });

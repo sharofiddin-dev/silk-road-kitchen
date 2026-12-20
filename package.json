@@ -9,6 +9,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
+    "test:booking": "node --test --test-isolation=none tests/booking.test.cjs",
     "export:web": "expo export --platform web"
   },
   "dependencies": {

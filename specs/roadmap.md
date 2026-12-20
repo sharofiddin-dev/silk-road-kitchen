@@ -40,14 +40,17 @@ and merged on its own.
 - [ ] Final lab design evidence and native checks
 
 ## Phase 3 — Book a table
-- [ ] Agree booking duration, slot intervals, table data and phone validation
-- [ ] Write and approve this phase's three feature spec files
-- [ ] Build date, time, guests, customer name and phone inputs
-- [ ] Implement mock BookingService and capacity/availability checks
-- [ ] Follow sequence diagram branches for available and unavailable tables
-- [ ] Offer another time and allow retry without losing other form entries
-- [ ] Create a confirmed booking with a unique local reference, without pre-order
-- [ ] Validate past times, invalid inputs, capacity and occupied slots
+- [x] Agree booking duration, slot intervals, table data and phone validation
+- [x] Review `specs/2026-12-20-booking/`
+- [x] Write and approve this phase's three feature spec files
+- [x] Build date, time, guests, customer name and phone inputs
+- [x] Implement mock BookingService and capacity/availability checks
+- [x] Follow sequence diagram branches for available and unavailable tables
+- [x] Offer another time and allow retry without losing other form entries
+- [x] Create a confirmed booking with a unique local reference, without pre-order
+- [x] Validate past times, invalid inputs, capacity and occupied slots (14 rule tests)
+- [x] User accepts booking web behaviour and requests Phase 4
+- [ ] Remaining detailed browser/device checks
 
 ## Phase 4 — Pre-order
 - [ ] Write and approve this phase's three feature spec files

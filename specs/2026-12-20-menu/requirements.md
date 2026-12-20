@@ -9,6 +9,10 @@ source and accessible label. This supersedes placeholder references below.
 Provenance and exact prompts: `../../assets/images/README.md`. These illustrative
 images do not document the real restaurant.
 
+User-requested image sizing update: bundle 960×640 quality-82 JPEG derivatives
+instead of the large PNG originals. Card images are 156 px high; detail images
+240 px. Source provenance remains in the image README.
+
 ## Context and agreed decisions
 
 Follow `../mission.md`, `../tech-stack.md`, `../roadmap.md`,

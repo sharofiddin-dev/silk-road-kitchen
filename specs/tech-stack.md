@@ -70,15 +70,18 @@ than an inheritance hierarchy.
 - Kitchen notification is an on-device demo ticket, never a real delivery claim.
 - Persist customer data only as needed for local bookings; do not log phone numbers.
 
-## Decisions to resolve before Phase 3
+## Phase 3 decisions
 
-Ask the user about booking duration, slot spacing, sample table capacities,
-phone validation and alternative-slot selection before writing that feature's
-spec. Do not implement overlapping availability with an invented duration.
+The user agreed to two-hour bookings, 30-minute start slots from 11:00–21:00,
+table capacities 2/2/4/4/6/6, +998 phone validation and same-day alternatives.
+Phase 3 uses in-memory session data; persistence remains Phase 5. Detailed
+interval and input rules are in `specs/2026-12-20-booking/requirements.md`.
 Phase 2 sample prices and preparation times were agreed on 2026-12-20 and are
 listed in `specs/2026-12-20-menu/requirements.md`. The user subsequently approved
 seven locally bundled AI-generated sample photographs to replace placeholders.
 Full prompts and provenance: `assets/images/README.md`.
+The user requested smaller images: the app now bundles 960×640 JPEG derivatives
+at quality 82, with compact display heights. No image library was added.
 
 ## Running the app
 - `npx expo start`, then scan the QR code with the Expo Go app,

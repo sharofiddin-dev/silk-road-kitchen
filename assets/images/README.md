@@ -3,9 +3,15 @@
 Seven sample images generated with the built-in image_gen tool on 2026-12-20,
 using the imagegen skill. The user approved AI sample photography. These depict
 illustrative food and a fictional restaurant, not the real Silk Road Kitchen.
-Original PNGs are bundled locally so the app does not depend on external URLs.
-Files: palov.png, lagmon.png, somsa.png, achchiq-chuchuk.png, suzma.png,
-kok-choy.png, restaurant.png. No third-party photos were downloaded.
+The user subsequently requested smaller images. Generated 1536×1024 PNGs were
+resized with native System.Drawing to 960×640 JPEGs at quality 82. The application
+now bundles only these JPEG derivatives, totalling 1,125,369 bytes instead of
+21,102,102 bytes (about 95% less). Original generated files remain at the tool's
+source location and in the earlier Git checkpoint; they are not app assets.
+Files: palov.jpg, lagmon.jpg, somsa.jpg, achchiq-chuchuk.jpg, suzma.jpg,
+kok-choy.jpg, restaurant.jpg. No third-party photos were downloaded.
+Menu images display at 156 px high, detail images at 240 px and Home at 220 px,
+with responsive width and a centered crop. Original generation prompts follow.
 
 ## palov.png
 

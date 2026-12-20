@@ -14,8 +14,17 @@ Brauzer uchun `w` tugmasini bosing. Android'da Expo Go, iPhone'da Camera orqali
 QR kodni skanerlang. Telefon va kompyuter bir tarmoqda bo'lsin. Telefonda Expo Go
 shu loyihaning Expo SDK versiyasini qo'llab-quvvatlashi kerak.
 
-Home'da Menyuni ko'rish Menu tabini, Stol band qilish esa Orqaga tugmali
-vaqtinchalik sahifani ochadi. Pastda Bosh sahifa, Menyu va Buyurtmalarim tablari bor.
+Home'da Menyuni ko'rish Menu tabini, Stol band qilish bandlov formasini ochadi.
+Pastda Bosh sahifa, Menyu va Buyurtmalarim tablari bor.
+
+Bandlovni tekshirish: kelajakdagi sanani YYYY-MM-DD shaklida yozing, vaqt va
+mehmonlar sonini tanlang, ism va +998 telefon kiriting. Mavjudlikni tekshirish,
+keyin Bandlovni tasdiqlash tugmalarini bosing. Raqam, stol va 2 soatlik bandlov
+xulosasi chiqadi. Bandlovlar ilova ichida navigatsiya qilganda saqlanadi, lekin
+to'liq qayta yuklash/yopish ularni o'chiradi. Restoranga haqiqiy xabar yuborilmaydi.
+Buyurtmalarim ro'yxati va doimiy saqlash hali keyingi bosqichda.
+
+Qoidalar testi (o'rnatilgan Node.js 24 bilan): `npm run test:booking` — 14 ta test.
 
 Menyu bosqichi: Menyu tabida 4 toifa va 6 ta taom bor. Kartani bosganda taomning
 tavsifi, narxi va tayyorlash vaqti ochiladi. Orqaga tugmasi menyuga qaytaradi.
@@ -43,6 +52,6 @@ Quyidagi tarmoq cheklovi faqat avvalgi agent o'rnatish urinishlariga tegishli:
   (2026-12-20 kuni ko'rildi). Faqat shu bosqichga kerakli paketlar kiritildi.
 - Kutubxonalar o'rnatilgach, Expo mosligini va haqiqiy runtime'ni tekshirish kerak.
 - Yetti AI namuna rasmi ilovaga joylandi. Ular real restoran fotosuratlari emas.
-- Bandlovlar keyingi bosqichlarda quriladi. Hech qanday haqiqiy
-  bandlov yoki oshxonaga xabar yuborilmaydi.
+- Bandlov hozircha lokal demo; doimiy saqlash va oldindan taom buyurtmasi keyingi
+  bosqichlarda. Restoran yoki oshxonaga haqiqiy xabar yuborilmaydi.
 - Qo'lda chizilgan wireframe va UML suratlari hali qo'shilmagan.

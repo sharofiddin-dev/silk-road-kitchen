@@ -9,7 +9,7 @@ export function Screen({ children }: PropsWithChildren) {
 
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
-      <ScrollView contentContainerStyle={[styles.scroll, { paddingBottom: 28 + insets.bottom }]}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.scroll, { paddingBottom: 28 + insets.bottom }]}>
         <View style={styles.content}>{children}</View>
       </ScrollView>
     </SafeAreaView>

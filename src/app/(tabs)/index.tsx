@@ -16,7 +16,7 @@ export default function HomeScreen() {
         <Text style={styles.tagline}>Bir dasturxon atrofida.</Text>
       </View>
 
-      <Image source={require('../../../assets/images/restaurant.png')}
+      <Image source={require('../../../assets/images/restaurant.jpg')}
         accessible accessibilityLabel="Restoran interyerining namuna rasmi"
         resizeMode="cover" style={styles.photo} />
 
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   eyebrow: { color: colors.primary, fontSize: 12, fontWeight: '700', letterSpacing: 1.6 },
   name: { fontFamily: headingFont, color: colors.primary, fontSize: 52, lineHeight: 58 },
   tagline: { color: colors.muted, fontSize: 17, lineHeight: 26 },
-  photo: { width: '100%', aspectRatio: 1.5, borderRadius: 24 },
+  photo: { width: '100%', height: 220, borderRadius: 24 },
   welcome: { gap: 12 },
   title: { fontFamily: headingFont, color: colors.text, fontSize: 28, lineHeight: 36 },
   description: { color: colors.muted, fontSize: 17, lineHeight: 27 },
