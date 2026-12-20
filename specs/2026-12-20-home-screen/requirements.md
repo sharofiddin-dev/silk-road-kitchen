@@ -2,6 +2,10 @@
 
 Status: approved by the user on 2026-12-20; implementation awaits runtime validation.
 
+Image amendment approved after Menu review: replace the Home placeholder with
+a locally bundled AI-generated sample restaurant interior. It does not depict
+the real restaurant. Provenance and prompt: `../../assets/images/README.md`.
+
 ## Context
 
 Follow `../mission.md`, `../tech-stack.md`, `../roadmap.md` and

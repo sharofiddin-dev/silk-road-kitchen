@@ -17,6 +17,12 @@ shu loyihaning Expo SDK versiyasini qo'llab-quvvatlashi kerak.
 Home'da Menyuni ko'rish Menu tabini, Stol band qilish esa Orqaga tugmali
 vaqtinchalik sahifani ochadi. Pastda Bosh sahifa, Menyu va Buyurtmalarim tablari bor.
 
+Menyu bosqichi: Menyu tabida 4 toifa va 6 ta taom bor. Kartani bosganda taomning
+tavsifi, narxi va tayyorlash vaqti ochiladi. Orqaga tugmasi menyuga qaytaradi.
+Masalan: `/dish/palov`. Home va menyuda ilovaga joylangan AI namuna rasmlari bor;
+rasm manbalari va promptlar `assets/images/README.md` ichida.
+Bu bosqichda taom buyurtma qilish hali qo'shilmagan.
+
 ## Hozirgi cheklovlar
 
 Yangilanish (2026-12-20): foydalanuvchi `npm install` bajardi; paketlar va lockfile
@@ -36,8 +42,7 @@ Quyidagi tarmoq cheklovi faqat avvalgi agent o'rnatish urinishlariga tegishli:
   https://raw.githubusercontent.com/expo/expo/main/templates/expo-template-default/package.json
   (2026-12-20 kuni ko'rildi). Faqat shu bosqichga kerakli paketlar kiritildi.
 - Kutubxonalar o'rnatilgach, Expo mosligini va haqiqiy runtime'ni tekshirish kerak.
-- Home'dagi yashil blok restoran surati uchun yozuvli vaqtinchalik joy. Tashqi
-  rasm yoki litsenziyasiz foto ishlatilmagan; haqiqiy restoran rasmi hali kerak.
-- Menyu va bandlovlar keyingi bosqichlarda quriladi. Hech qanday haqiqiy
+- Yetti AI namuna rasmi ilovaga joylandi. Ular real restoran fotosuratlari emas.
+- Bandlovlar keyingi bosqichlarda quriladi. Hech qanday haqiqiy
   bandlov yoki oshxonaga xabar yuborilmaydi.
 - Qo'lda chizilgan wireframe va UML suratlari hali qo'shilmagan.

@@ -8,8 +8,10 @@ and merged on its own.
 - Phase 1 source and minimal Expo configuration are written. Packages are installed;
   TypeScript and web export pass. The user accepted the web app and requested
   Phase 2. Native checks and the restaurant photo remain open; full cross-platform
-  Phase 1 acceptance is pending. Phase 2 specification questions have been sent;
-  its implementation has not started.
+  Phase 1 acceptance is pending. Phase 2 specs were approved; its menu and detail
+  source, data checks, TypeScript and web export are ready. Phase 2 manual checks
+  remain pending for native/accessibility evidence. The user accepted Menu web
+  behaviour and approved AI sample photos, which are now bundled locally.
 - Constitution and drawing guides were prepared on 2026-12-20 using the
   recommended options after the user asked to continue.
 - Hand-drawn design photos remain pending. Guides are under `docs/`.
@@ -29,9 +31,13 @@ and merged on its own.
 - [ ] TypeScript, web export and manual navigation checks; report device checks
 
 ## Phase 2 — Menu
-- [ ] Mock data for menu items, following the `MenuItem` class
-- [ ] Menu screen grouped by category, with photo, name and price in UZS
-- [ ] Dish details screen
+- [x] Review and approve `specs/2026-12-20-menu/` before implementation
+- [x] Mock data for menu items, following the `MenuItem` class
+- [x] Menu screen grouped by category, with approved image placeholders, name and price in UZS
+- [x] Dish details screen; known paths exported and unknown-ID message checked
+- [ ] User browser review, accessibility/layout checks and native testing
+- [x] Replace temporary image areas with user-approved AI sample photos
+- [ ] Final lab design evidence and native checks
 
 ## Phase 3 — Book a table
 - [ ] Agree booking duration, slot intervals, table data and phone validation

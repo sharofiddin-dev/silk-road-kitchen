@@ -75,7 +75,10 @@ than an inheritance hierarchy.
 Ask the user about booking duration, slot spacing, sample table capacities,
 phone validation and alternative-slot selection before writing that feature's
 spec. Do not implement overlapping availability with an invented duration.
-Agree on sample menu prices and preparation times before Phase 2.
+Phase 2 sample prices and preparation times were agreed on 2026-12-20 and are
+listed in `specs/2026-12-20-menu/requirements.md`. The user subsequently approved
+seven locally bundled AI-generated sample photographs to replace placeholders.
+Full prompts and provenance: `assets/images/README.md`.
 
 ## Running the app
 - `npx expo start`, then scan the QR code with the Expo Go app,

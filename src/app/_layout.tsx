@@ -11,6 +11,7 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="booking" />
+        <Stack.Screen name="dish/[id]" />
         <Stack.Screen name="+not-found" />
       </Stack>
     </SafeAreaProvider>
