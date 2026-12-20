@@ -1,5 +1,12 @@
 # Phase 1 requirements — Home screen
 
+Language amendment explicitly requested by the user: all interface copy,
+categories, dish descriptions, validation/storage messages and accessibility
+labels are now English. Original dish names, prices, IDs, booking data and
+business rules are preserved. Display currency uses UZS. This supersedes the
+earlier Uzbek interface labels/examples below; no data migration is required.
+
+
 Status: approved by the user on 2026-12-20; implementation awaits runtime validation.
 
 Image amendment approved after Menu review: replace the Home placeholder with

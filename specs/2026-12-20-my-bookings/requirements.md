@@ -1,5 +1,12 @@
 # Phase 5 requirements — My Bookings and persistence
 
+Language amendment explicitly requested by the user: all interface copy,
+categories, dish descriptions, validation/storage messages and accessibility
+labels are now English. Original dish names, prices, IDs, booking data and
+business rules are preserved. Display currency uses UZS. This supersedes the
+earlier Uzbek interface labels/examples below; no data migration is required.
+
+
 Status: user authorized implementation of these prepared feature files.
 Sources: `../mission.md`, `../tech-stack.md`, `../roadmap.md`,
 `../../docs/wireframes/design-guide.md`, `../../docs/uml/design-guide.md`.

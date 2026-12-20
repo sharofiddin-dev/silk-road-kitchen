@@ -12,8 +12,8 @@ export default function MenuScreen() {
     <Screen>
       <View style={styles.introduction}>
         <Text style={styles.brand}>SILK ROAD KITCHEN</Text>
-        <Text accessibilityRole="header" style={styles.title}>Menyu</Text>
-        <Text style={styles.note}>Dasturxon uchun bir tanlov. Narxlar namuna sifatida berilgan.</Text>
+        <Text accessibilityRole="header" style={styles.title}>Menu</Text>
+        <Text style={styles.note}>Find something for your table. Prices are sample prices.</Text>
       </View>
 
       {menuCategories.map((category) => (
@@ -23,14 +23,14 @@ export default function MenuScreen() {
             <Link key={item.id} href={{ pathname: '/dish/[id]', params: { id: item.id } }} asChild>
               <Pressable
                 accessibilityRole="link"
-                accessibilityLabel={`${item.name}, ${formatPrice(item.priceUZS)}. Tafsilotlarni ko'rish`}
+                accessibilityLabel={`${item.name}, ${formatPrice(item.priceUZS)}. View details`}
                 style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
                 <DishImage source={item.image.source} label={item.image.label} />
                 <View style={styles.cardText}>
                   <Text style={styles.name}>{item.name}</Text>
                   <Text style={styles.price}>{formatPrice(item.priceUZS)}</Text>
                 </View>
-                <Text style={styles.details}>Tafsilotlarni ko'rish →</Text>
+                <Text style={styles.details}>View details →</Text>
               </Pressable>
             </Link>
           ))}

@@ -1,5 +1,15 @@
 # Ishga tushirish va tekshirish
 
+Interfeys foydalanuvchi talabiga ko'ra inglizcha. Taomlarning asl nomlari saqlandi;
+toifalar, tavsiflar, xabarlar va yordamchi yorliqlar inglizchaga o'tkazildi.
+Hozirgi tugmalar: Home -> Book a table -> Check availability -> Choose dishes ->
+Confirm with food -> View my bookings. Bekor qilish: My Bookings -> Cancel booking.
+Narxlar UZS bilan ko'rsatiladi. Quyidagi eski o'zbekcha tugma nomlari shu oqimning
+oldingi yozuvlari; ayni interfeysda yuqoridagi inglizcha nomlar ishlatiladi.
+Til o'zgarishidan keyin TypeScript, 44 test, web export va asosiy sahifalarning
+inglizcha HTTP javoblari tekshirildi. Browser click/layout va native dalillar
+avvalgidek alohida tekshiriladi.
+
 Loyiha ichki restaurant-starter papkasida. Terminalni package.json yonida oching.
 
 ```powershell

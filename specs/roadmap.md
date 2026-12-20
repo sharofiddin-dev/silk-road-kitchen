@@ -27,7 +27,7 @@ and merged on its own.
 - [x] Tab bar with Home, Menu and My Bookings
 - [x] Home screen as in `docs/wireframes/`: restaurant name, approved sample photo, opening
       hours, "Book a table" and "View menu" buttons
-- [x] Uzbek text, shared colours and large buttons
+- [x] English interface (user-requested amendment), shared colours and large buttons
 - [x] TypeScript and web export
 - [ ] Remaining device/layout acceptance checks
 

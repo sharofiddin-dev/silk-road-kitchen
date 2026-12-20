@@ -8,11 +8,11 @@ export function StorageStatus() {
   if (storage.status === 'ready' && !storage.error && !storage.busy) return null;
   return (
     <View style={styles.panel} accessibilityLiveRegion="polite">
-      {(storage.status === 'loading' || storage.busy) && <ActivityIndicator color={colors.primary} accessibilityLabel="Yuklanmoqda" />}
-      {storage.status === 'loading' && <Text style={styles.text}>Bandlovlar yuklanmoqda…</Text>}
-      {storage.busy && <Text style={styles.text}>O‘zgarishlar saqlanmoqda…</Text>}
+      {(storage.status === 'loading' || storage.busy) && <ActivityIndicator color={colors.primary} accessibilityLabel="Loading" />}
+      {storage.status === 'loading' && <Text style={styles.text}>Loading bookings…</Text>}
+      {storage.busy && <Text style={styles.text}>Saving changes…</Text>}
       {!!storage.error && <Text accessibilityRole="alert" style={styles.error}>{storage.error}</Text>}
-      {storage.status === 'error' && <ActionButton label="Qayta urinish" onPress={() => { void retryLoad(); }} />}
+      {storage.status === 'error' && <ActionButton label="Try again" onPress={() => { void retryLoad(); }} />}
     </View>
   );
 }

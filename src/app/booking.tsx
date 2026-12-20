@@ -50,29 +50,29 @@ export default function BookingScreen() {
     else router.replace('/');
   }
 
-  if (draft.storage.status !== 'ready') return <Screen><StorageStatus /><ActionButton secondary label="Orqaga" onPress={goBack} /></Screen>;
+  if (draft.storage.status !== 'ready') return <Screen><StorageStatus /><ActionButton secondary label="Back" onPress={goBack} /></Screen>;
 
   if (confirmed) {
     const table = tables.find((item) => item.id === confirmed.tableId)!;
     return (
       <Screen>
         <Text style={styles.eyebrow}>SILK ROAD KITCHEN</Text>
-        <Text accessibilityRole="header" style={styles.title}>{confirmed.status === 'cancelled' ? 'Bandlov bekor qilingan' : 'Bandlov tasdiqlandi'}</Text>
+        <Text accessibilityRole="header" style={styles.title}>{confirmed.status === 'cancelled' ? 'Booking cancelled' : 'Booking confirmed'}</Text>
         <View style={styles.panel}>
-          <Text style={styles.label}>Bandlov raqami</Text>
+          <Text style={styles.label}>Booking reference</Text>
           <Text selectable style={styles.reference}>{confirmed.reference}</Text>
-          <Text style={styles.body}>Sana: {confirmed.date}</Text>
-          <Text style={styles.body}>Vaqt: {confirmed.time}–{endTime(confirmed.time)}</Text>
-          <Text style={styles.body}>Mehmonlar: {confirmed.guests} kishi</Text>
-          <Text style={styles.body}>Stol: {table.number} ({table.seats} kishilik)</Text>
-          <Text style={styles.body}>Ism: {confirmed.customer.name}</Text>
-          <Text style={styles.body}>Telefon: {confirmed.customer.phone}</Text>
+          <Text style={styles.body}>Date: {confirmed.date}</Text>
+          <Text style={styles.body}>Time: {confirmed.time}–{endTime(confirmed.time)}</Text>
+          <Text style={styles.body}>Guests: {confirmed.guests}</Text>
+          <Text style={styles.body}>Table: {table.number} ({table.seats} seats)</Text>
+          <Text style={styles.body}>Name: {confirmed.customer.name}</Text>
+          <Text style={styles.body}>Phone: {confirmed.customer.phone}</Text>
         </View>
         <ConfirmedPreorder booking={confirmed} />
-        <Text style={styles.note}>Bandlov shu qurilmada saqlandi. Bu lokal demo; restoranga xabar yuborilmaydi.</Text>
-        <ActionButton label="Buyurtmalarimni ko‘rish" onPress={() => router.replace('/bookings')} />
-        <ActionButton label="Bosh sahifaga qaytish" onPress={() => router.replace('/')} />
-        <ActionButton disabled={draft.storage.busy} secondary label="Yana stol band qilish" onPress={resetForm} />
+        <Text style={styles.note}>Your booking is saved on this device. This is a local demo; no message is sent to the restaurant.</Text>
+        <ActionButton label="View my bookings" onPress={() => router.replace('/bookings')} />
+        <ActionButton label="Back to Home" onPress={() => router.replace('/')} />
+        <ActionButton disabled={draft.storage.busy} secondary label="Book another table" onPress={resetForm} />
       </Screen>
     );
   }
@@ -82,80 +82,80 @@ export default function BookingScreen() {
       <Screen>
         <StorageStatus />
         <FieldError text={errors.storage} />
-        <ActionButton secondary label="Orqaga" onPress={goBack} />
+        <ActionButton secondary label="Back" onPress={goBack} />
         <View style={styles.field}>
           <Text style={styles.eyebrow}>SILK ROAD KITCHEN</Text>
-          <Text accessibilityRole="header" style={styles.title}>Stol band qilish</Text>
-          <Text style={styles.note}>Bandlov 2 soat davom etadi. Har kuni 11:00–23:00.</Text>
+          <Text accessibilityRole="header" style={styles.title}>Book a table</Text>
+          <Text style={styles.note}>Each booking lasts 2 hours. Open daily 11:00–23:00.</Text>
         </View>
 
         <View style={styles.field}>
-          <Text nativeID="booking-date-label" style={styles.label}>Sana</Text>
+          <Text nativeID="booking-date-label" style={styles.label}>Date</Text>
           <TextInput editable={!draft.storage.busy} value={form.date} onChangeText={(date) => changeSlot({ date })}
-            accessibilityLabel="Sana, YYYY-MM-DD shaklida" accessibilityLabelledBy="booking-date-label"
-            placeholder="Masalan: 2027-01-15" placeholderTextColor={colors.muted}
+            accessibilityLabel="Date in YYYY-MM-DD format" accessibilityLabelledBy="booking-date-label"
+            placeholder="For example: 2027-01-15" placeholderTextColor={colors.muted}
             autoCapitalize="none" autoCorrect={false} maxLength={10} style={styles.input} />
-          <Text style={styles.note}>Yil-oy-kun shaklida kiriting: YYYY-MM-DD.</Text>
+          <Text style={styles.note}>Enter the date as year-month-day: YYYY-MM-DD.</Text>
           <FieldError text={errors.date} />
         </View>
 
         <View style={styles.field}>
-          <Text style={styles.label}>Vaqt</Text>
-          <View accessibilityRole="radiogroup" accessibilityLabel="Bandlov vaqti" style={styles.choices}>
+          <Text style={styles.label}>Time</Text>
+          <View accessibilityRole="radiogroup" accessibilityLabel="Booking time" style={styles.choices}>
             {bookingTimes.map((time) => <Choice disabled={draft.storage.busy} key={time} label={time} selected={form.time === time} onPress={() => changeSlot({ time })} />)}
           </View>
           <FieldError text={errors.time} />
         </View>
 
         <View style={styles.field}>
-          <Text style={styles.label}>Mehmonlar soni</Text>
-          <View accessibilityRole="radiogroup" accessibilityLabel="Mehmonlar soni" style={styles.choices}>
-            {[1, 2, 3, 4, 5, 6].map((guests) => <Choice disabled={draft.storage.busy} key={guests} label={`${guests} kishi`} selected={form.guests === guests} onPress={() => changeSlot({ guests })} />)}
+          <Text style={styles.label}>Number of guests</Text>
+          <View accessibilityRole="radiogroup" accessibilityLabel="Number of guests" style={styles.choices}>
+            {[1, 2, 3, 4, 5, 6].map((guests) => <Choice disabled={draft.storage.busy} key={guests} label={`${guests} ${guests === 1 ? 'guest' : 'guests'}`} selected={form.guests === guests} onPress={() => changeSlot({ guests })} />)}
           </View>
           <FieldError text={errors.guests} />
         </View>
 
         <View style={styles.field}>
-          <Text nativeID="booking-name-label" style={styles.label}>Ismingiz</Text>
+          <Text nativeID="booking-name-label" style={styles.label}>Your name</Text>
           <TextInput editable={!draft.storage.busy} value={form.name} onChangeText={(value) => changeCustomer('name', value)}
-            accessibilityLabel="Ismingiz" accessibilityLabelledBy="booking-name-label"
-            placeholder="Ismingizni kiriting" placeholderTextColor={colors.muted}
+            accessibilityLabel="Your name" accessibilityLabelledBy="booking-name-label"
+            placeholder="Enter your name" placeholderTextColor={colors.muted}
             autoComplete="name" style={styles.input} />
           <FieldError text={errors.name} />
         </View>
 
         <View style={styles.field}>
-          <Text nativeID="booking-phone-label" style={styles.label}>Telefon raqamingiz</Text>
+          <Text nativeID="booking-phone-label" style={styles.label}>Phone number</Text>
           <TextInput editable={!draft.storage.busy} value={form.phone} onChangeText={(value) => changeCustomer('phone', value)}
-            accessibilityLabel="Telefon raqamingiz, +998 bilan boshlanadi" accessibilityLabelledBy="booking-phone-label"
+            accessibilityLabel="Phone number, starting with +998" accessibilityLabelledBy="booking-phone-label"
             placeholder="+998 90 123 45 67" placeholderTextColor={colors.muted}
             keyboardType="phone-pad" autoComplete="tel" style={styles.input} />
           <FieldError text={errors.phone} />
         </View>
 
-        <ActionButton disabled={draft.storage.busy} label="Mavjudlikni tekshirish" onPress={() => checkAvailability()} />
+        <ActionButton disabled={draft.storage.busy} label="Check availability" onPress={() => checkAvailability()} />
 
         {availability && (
           <View style={styles.panel} accessibilityLiveRegion="polite">
             {availability.table ? (
               <>
-                <Text accessibilityRole="header" style={styles.panelTitle}>Bo‘sh stol bor</Text>
-                <Text style={styles.body}>{availability.table.number}-stol, {availability.table.seats} kishilik</Text>
+                <Text accessibilityRole="header" style={styles.panelTitle}>A table is available</Text>
+                <Text style={styles.body}>Table {availability.table.number}, {availability.table.seats} seats</Text>
                 <Text style={styles.body}>{form.date} · {form.time}–{endTime(form.time)}</Text>
-                <Text style={styles.note}>Stol tasdiqlash paytida yana tekshiriladi.</Text>
-                <ActionButton disabled={draft.storage.busy} label="Taom tanlash" onPress={chooseDishes} />
-                <ActionButton disabled={draft.storage.busy} secondary label="Taomsiz tasdiqlash" onPress={confirm} />
+                <Text style={styles.note}>Table availability will be checked again when you confirm.</Text>
+                <ActionButton disabled={draft.storage.busy} label="Choose dishes" onPress={chooseDishes} />
+                <ActionButton disabled={draft.storage.busy} secondary label="Confirm without food" onPress={confirm} />
               </>
             ) : (
               <>
-                <Text accessibilityRole="header" style={styles.panelTitle}>Bu vaqtda mos bo‘sh stol yo‘q</Text>
-                <Text style={styles.body}>{availability.alternatives.length ? 'Quyidagi vaqtlardan birini tanlang:' : 'Boshqa sana yoki vaqtni tanlang.'}</Text>
-                {availability.alternatives.map((time) => <ActionButton key={time} secondary label={`${time} ni tanlash`} onPress={() => chooseAlternative(time)} />)}
+                <Text accessibilityRole="header" style={styles.panelTitle}>No suitable table is available at this time</Text>
+                <Text style={styles.body}>{availability.alternatives.length ? 'Choose one of these available times:' : 'Choose another date or time.'}</Text>
+                {availability.alternatives.map((time) => <ActionButton key={time} secondary label={`Choose ${time}`} onPress={() => chooseAlternative(time)} />)}
               </>
             )}
           </View>
         )}
-        <Text style={styles.note}>Demo: bandlovlar shu qurilmada saqlanadi va qayta ochilganda tiklanadi.</Text>
+        <Text style={styles.note}>Demo bookings are saved on this device and restored when you reopen the app.</Text>
       </Screen>
     </KeyboardAvoidingView>
   );

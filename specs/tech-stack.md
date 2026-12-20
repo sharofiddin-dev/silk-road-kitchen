@@ -11,13 +11,17 @@
 
 ## Interface decisions
 
-- User-facing language: Uzbek (Latin script).
+- User-facing language: English. Preserve the original dish names (Palov,
+  Lag'mon, Somsa, Achchiq-chuchuk, Suzma, Ko'k choy), prices and saved records.
+  Translate categories, descriptions, controls, messages and accessibility labels.
+  This explicit user-requested language amendment supersedes Uzbek copy in the
+  earlier phase specifications; it does not change booking or storage rules.
 - Background: cream `#FFF8ED`; primary: dark green `#184D3B`;
   main text: `#182D24`; secondary text: `#526258`; white on primary buttons.
 - Buttons are at least 56 logical pixels high with text at least 18 points.
 - Body text is at least 16 points; allow system text scaling and scrolling.
 - Every input has a visible label; errors are written in text, not colour alone.
-- Prices are whole UZS values, displayed consistently, for example `45 000 so'm`.
+- Prices are whole UZS values, displayed consistently, for example `45 000 UZS`.
 - Restaurant hours in the lab's example are 11:00–23:00 daily. Treat these as
   prototype data, not verified real restaurant hours.
 - Photos must be bundled locally, with a source recorded. A neutral placeholder

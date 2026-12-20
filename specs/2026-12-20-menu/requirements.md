@@ -1,5 +1,12 @@
 # Phase 2 requirements — Menu and dish details
 
+Language amendment explicitly requested by the user: all interface copy,
+categories, dish descriptions, validation/storage messages and accessibility
+labels are now English. Original dish names, prices, IDs, booking data and
+business rules are preserved. Display currency uses UZS. This supersedes the
+earlier Uzbek interface labels/examples below; no data migration is required.
+
+
 Status: user approved these requirements on 2026-12-20.
 
 Image amendment approved after web review: replace the original temporary areas

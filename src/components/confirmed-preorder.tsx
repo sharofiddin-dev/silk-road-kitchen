@@ -14,21 +14,21 @@ export function ConfirmedPreorder({ booking }: { booking: Booking }) {
   return (
     <>
       <View style={styles.panel}>
-        <Text accessibilityRole="header" style={styles.heading}>Tanlangan taomlar</Text>
+        <Text accessibilityRole="header" style={styles.heading}>Selected dishes</Text>
         {booking.preOrder.items.map(item => (
           <Text key={item.menuItemId} style={styles.body}>{item.name} × {item.quantity} — {formatPrice(item.subtotalUZS)}</Text>
         ))}
-        <Text style={styles.total}>Jami: {formatPrice(booking.preOrder.totalUZS)}</Text>
+        <Text style={styles.total}>Total: {formatPrice(booking.preOrder.totalUZS)}</Text>
       </View>
       {booking.kitchenTicket && (
         <View style={styles.panel}>
-          <Text accessibilityRole="header" style={styles.heading}>Mahalliy oshxona xulosasi</Text>
-          {booking.status === 'cancelled' && <Text style={styles.body}>Bekor qilingan bandlovning tarixiy xulosasi.</Text>}
-          <Text style={styles.body}>Bandlov: {booking.kitchenTicket.bookingReference}</Text>
-          <Text style={styles.body}>Kelish: {localTime(booking.kitchenTicket.arrival)}</Text>
-          {booking.kitchenTicket.items.map((item, index) => <Text key={index} style={styles.body}>{item.name}: {item.quantity} ta</Text>)}
-          <Text style={styles.body}>Pishirish boshlanishi: {localTime(booking.kitchenTicket.cookingStart)}</Text>
-          <Text style={styles.body}>Bu qurilmadagi demo xulosa. Oshxonaga haqiqiy xabar yuborilmadi.</Text>
+          <Text accessibilityRole="header" style={styles.heading}>Local kitchen summary</Text>
+          {booking.status === 'cancelled' && <Text style={styles.body}>Historical summary for a cancelled booking.</Text>}
+          <Text style={styles.body}>Booking: {booking.kitchenTicket.bookingReference}</Text>
+          <Text style={styles.body}>Arrival: {localTime(booking.kitchenTicket.arrival)}</Text>
+          {booking.kitchenTicket.items.map((item, index) => <Text key={index} style={styles.body}>{item.name}: {item.quantity}</Text>)}
+          <Text style={styles.body}>Cooking starts: {localTime(booking.kitchenTicket.cookingStart)}</Text>
+          <Text style={styles.body}>This is an on-device demo summary. No message was sent to a real kitchen.</Text>
         </View>
       )}
     </>

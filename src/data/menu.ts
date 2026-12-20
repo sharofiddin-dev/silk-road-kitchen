@@ -12,7 +12,7 @@ const images: Record<string, ImageSourcePropType> = {
   'kok-choy': require('../../assets/images/kok-choy.jpg'),
 };
 export const menuItems: MenuItem[] = menuCatalog.map(dish => ({ ...dish,
-  image: { kind: 'generated', label: dish.name + ' - namuna rasm', source: images[dish.id] },
+  image: { kind: 'generated', label: dish.name + ' - sample image', source: images[dish.id] },
 }));
 export function findMenuItem(id: string | undefined) {
   return menuItems.find(item => item.id === id);

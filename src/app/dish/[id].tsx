@@ -25,16 +25,16 @@ export default function DishDetailsScreen() {
   if (!item) {
     return (
       <Screen>
-        <Text accessibilityRole="header" style={styles.title}>Taom topilmadi</Text>
-        <Text style={styles.description}>Bu taom menyuda mavjud emas. Boshqa taomni tanlang.</Text>
-        <ActionButton label="Menyuga qaytish" onPress={() => router.replace('/menu')} />
+        <Text accessibilityRole="header" style={styles.title}>Dish not found</Text>
+        <Text style={styles.description}>This dish is not on the menu. Please choose another dish.</Text>
+        <ActionButton label="Back to menu" onPress={() => router.replace('/menu')} />
       </Screen>
     );
   }
 
   return (
     <Screen>
-      <ActionButton secondary label="Orqaga" onPress={goBack} />
+      <ActionButton secondary label="Back" onPress={goBack} />
       <DishImage large source={item.image.source} label={item.image.label} />
       <View style={styles.heading}>
         <Text style={styles.category}>{item.category}</Text>
@@ -43,9 +43,9 @@ export default function DishDetailsScreen() {
       </View>
       <Text style={styles.description}>{item.description}</Text>
       <View style={styles.preparation}>
-        <Text style={styles.preparationText}>Tayyorlash vaqti: {item.preparationMinutes} daqiqa</Text>
+        <Text style={styles.preparationText}>Preparation time: {item.preparationMinutes} minutes</Text>
       </View>
-      <Text style={styles.note}>Narx va tayyorlash vaqti namuna sifatida berilgan.</Text>
+      <Text style={styles.note}>The price and preparation time are sample values.</Text>
     </Screen>
   );
 }

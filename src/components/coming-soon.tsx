@@ -24,7 +24,7 @@ export function ComingSoon({ title, message, booking = false }: Props) {
       </View>
       <ActionButton
         secondary
-        label={booking ? 'Orqaga' : 'Bosh sahifaga qaytish'}
+        label={booking ? 'Back' : 'Back to Home'}
         onPress={goHome}
       />
     </Screen>

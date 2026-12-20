@@ -14,7 +14,7 @@ function object(value: unknown): value is Record<string, unknown> {
 function text(value: unknown): value is string { return typeof value === 'string' && value.trim().length > 0; }
 function positive(value: unknown): value is number { return typeof value === 'number' && Number.isSafeInteger(value) && value > 0; }
 function requireValid(condition: unknown): asserts condition {
-  if (!condition) throw new Error('Saqlangan bandlov ma’lumotlari noto‘g‘ri yoki qo‘llab-quvvatlanmaydi.');
+  if (!condition) throw new Error('Saved booking data is invalid or uses an unsupported version.');
 }
 
 // Validate stored history without applying today's new-booking deadline or prices.
@@ -115,21 +115,21 @@ export function createPersistentBookingStore(storage: StorageAdapter, clock: () 
       status = 'loading'; error = undefined; publish();
       const task = (async () => {
         try { state = decodeBookings(await storage.getItem(STORAGE_KEY)); status = 'ready'; error = undefined; publish(); return true; }
-        catch { status = 'error'; error = 'Bandlovlarni yuklab bo‘lmadi. Ma’lumotlar o‘chirilmagan. Qayta urinib ko‘ring.'; publish(); return false; }
+        catch { status = 'error'; error = 'Bookings could not be loaded. Your saved data has not been deleted. Please try again.'; publish(); return false; }
       })();
       loading = task;
       void task.finally(() => { loading = undefined; });
       return task;
     },
     check(slot: Slot) {
-      if (status !== 'ready') return { errors: { storage: 'Avval saqlangan bandlovlar yuklanishini kuting.' }, alternatives: [] };
+      if (status !== 'ready') return { errors: { storage: 'Please wait for your saved bookings to load.' }, alternatives: [] };
       return createBookingService(clock, state).check(slot);
     },
     confirm(input: BookingInput, submissionId: string, selection: readonly SelectedDish[] = []): Promise<Confirmation> {
-      if (!submissionId.trim()) return Promise.resolve({ ok: false, errors: { storage: 'Bandlov urinish raqami noto‘g‘ri.' }, unavailable: false, alternatives: [] });
+      if (!submissionId.trim()) return Promise.resolve({ ok: false, errors: { storage: 'The booking attempt ID is invalid.' }, unavailable: false, alternatives: [] });
       const existing = inFlight.get(submissionId);
       if (existing) return existing;
-      if (status !== 'ready') return Promise.resolve({ ok: false, errors: { storage: 'Bandlovlar hali yuklanmagan. Qayta urinib ko‘ring.' }, unavailable: false, alternatives: [] });
+      if (status !== 'ready') return Promise.resolve({ ok: false, errors: { storage: 'Bookings have not loaded yet. Please try again.' }, unavailable: false, alternatives: [] });
       const captured = { ...input }, dishes = selection.map(item => ({ ...item }));
       const task = enqueue<Confirmation>(async () => {
         const previous = state.bookings.find(b => b.submissionId === submissionId);
@@ -139,7 +139,7 @@ export function createPersistentBookingStore(storage: StorageAdapter, clock: () 
         if (!result.ok) return result;
         try { await save(candidate.snapshot()); return result; }
         catch {
-          error = 'Bandlov saqlanmadi. Tanlovlaringiz ekranda qoldi; qayta tasdiqlab ko‘ring.'; publish();
+          error = 'Your booking could not be saved. Your selections are still here; please try confirming again.'; publish();
           return { ok: false, errors: { storage: error }, unavailable: false, alternatives: [] };
         }
       });
@@ -148,7 +148,7 @@ export function createPersistentBookingStore(storage: StorageAdapter, clock: () 
       return task;
     },
     cancel(id: string): Promise<Cancellation> {
-      if (status !== 'ready') return Promise.resolve({ ok: false, error: 'Avval bandlovlar yuklanishini kuting.' });
+      if (status !== 'ready') return Promise.resolve({ ok: false, error: 'Please wait for bookings to load.' });
       return enqueue<Cancellation>(async () => {
         const existing = state.bookings.find(b => b.id === id);
         if (existing?.status === 'cancelled') return { ok: true, booking: copyBooking(existing) };
@@ -156,7 +156,7 @@ export function createPersistentBookingStore(storage: StorageAdapter, clock: () 
         const result = candidate.cancel(id);
         if (!result.ok) return result;
         try { await save(candidate.snapshot()); return result; }
-        catch { error = 'Bandlov bekor qilinmadi. Qayta urinib ko‘ring.'; publish(); return { ok: false, error }; }
+        catch { error = 'The booking could not be cancelled. Please try again.'; publish(); return { ok: false, error }; }
       });
     },
   };

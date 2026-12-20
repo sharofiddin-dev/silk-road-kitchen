@@ -13,29 +13,29 @@ export default function HomeScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <Text style={styles.eyebrow}>TOSHKENT · O'ZBEK TAOMLARI</Text>
+        <Text style={styles.eyebrow}>TASHKENT · UZBEK CUISINE</Text>
         <Text accessibilityRole="header" style={styles.name}>Silk Road{ '\n' }Kitchen</Text>
-        <Text style={styles.tagline}>Bir dasturxon atrofida.</Text>
+        <Text style={styles.tagline}>Gather around our table.</Text>
       </View>
 
       <Image source={require('../../../assets/images/restaurant.jpg')}
-        accessible accessibilityLabel="Restoran interyerining namuna rasmi"
+        accessible accessibilityLabel="Sample restaurant interior"
         resizeMode="cover" style={styles.photo} />
 
       <View style={styles.welcome}>
-        <Text accessibilityRole="header" style={styles.title}>Dasturxonimizga marhamat</Text>
+        <Text accessibilityRole="header" style={styles.title}>Welcome to our table</Text>
         <Text style={styles.description}>
-          Oilangiz va do'stlaringiz bilan sevimli o'zbek taomlaridan bahramand bo'ling.
+          Enjoy your favourite Uzbek dishes with family and friends.
         </Text>
         <View style={styles.hours}>
           <View accessible={false} style={styles.dot} />
-          <Text style={styles.hoursText}>Har kuni 11:00–23:00</Text>
+          <Text style={styles.hoursText}>Open daily 11:00–23:00</Text>
         </View>
       </View>
 
       <View style={styles.actions}>
-        <ActionButton disabled={draft.storage.busy} label="Stol band qilish" onPress={() => { draft.reset(); router.push('/booking'); }} />
-        <ActionButton secondary label="Menyuni ko'rish" onPress={() => router.push('/menu')} />
+        <ActionButton disabled={draft.storage.busy} label="Book a table" onPress={() => { draft.reset(); router.push('/booking'); }} />
+        <ActionButton secondary label="View menu" onPress={() => router.push('/menu')} />
       </View>
     </Screen>
   );

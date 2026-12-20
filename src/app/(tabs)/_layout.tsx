@@ -5,9 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '../../theme';
 
 const tabs = [
-  { name: 'index', title: 'Bosh sahifa', icon: '⌂' },
-  { name: 'menu', title: 'Menyu', icon: '☰' },
-  { name: 'bookings', title: 'Buyurtmalarim', icon: '▤' },
+  { name: 'index', title: 'Home', icon: '⌂' },
+  { name: 'menu', title: 'Menu', icon: '☰' },
+  { name: 'bookings', title: 'My Bookings', icon: '▤' },
 ];
 
 export default function TabLayout() {

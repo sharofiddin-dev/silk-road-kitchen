@@ -53,21 +53,21 @@ export function normalizePhone(phone: string): string {
 
 export function validateSlot(slot: Slot, now = new Date()): FormErrors {
   const errors: FormErrors = {};
-  if (!bookingTimes.includes(slot.time)) errors.time = '11:00–21:00 oralig‘idagi vaqtni tanlang.';
+  if (!bookingTimes.includes(slot.time)) errors.time = 'Choose a start time between 11:00 and 21:00.';
   // Check the date independently so an empty time does not hide a date error.
-  if (!slotStart(slot.date, '11:00')) errors.date = 'Sanani YYYY-MM-DD shaklida to‘g‘ri kiriting.';
+  if (!slotStart(slot.date, '11:00')) errors.date = 'Enter a valid date in YYYY-MM-DD format.';
   const start = slotStart(slot.date, slot.time);
-  if (start && start.getTime() <= now.getTime()) errors.time = 'Kelajakdagi sana va vaqtni tanlang.';
+  if (start && start.getTime() <= now.getTime()) errors.time = 'Choose a future date and time.';
   if (!Number.isInteger(slot.guests) || slot.guests < 1 || slot.guests > 6) {
-    errors.guests = 'Mehmonlar soni 1 dan 6 gacha bo‘lishi kerak.';
+    errors.guests = 'The number of guests must be between 1 and 6.';
   }
   return errors;
 }
 
 export function validateBooking(input: BookingInput, now = new Date()): FormErrors {
   const errors = validateSlot(input, now);
-  if (!input.name.trim()) errors.name = 'Ismingizni kiriting.';
-  if (!/^\+998\d{9}$/.test(normalizePhone(input.phone))) errors.phone = '+998 va undan keyin 9 ta raqam kiriting.';
+  if (!input.name.trim()) errors.name = 'Enter your name.';
+  if (!/^\+998\d{9}$/.test(normalizePhone(input.phone))) errors.phone = 'Enter +998 followed by 9 digits.';
   return errors;
 }
 
@@ -139,7 +139,7 @@ export function createBookingService(clock: () => Date = () => new Date(), initi
       if (prepared.error) return { ok: false, errors: { preOrder: prepared.error }, alternatives: [], unavailable: false };
       const table = findFreeTable(input, records, now);
       if (!table) return { ok: false, errors: {}, alternatives: alternativeTimes(input, records, now), unavailable: true };
-      if (nextId >= Number.MAX_SAFE_INTEGER) return { ok: false, errors: { storage: 'Yangi bandlov raqamini yaratib bo‘lmadi.' }, alternatives: [], unavailable: false };
+      if (nextId >= Number.MAX_SAFE_INTEGER) return { ok: false, errors: { storage: 'A new booking reference could not be created.' }, alternatives: [], unavailable: false };
       // Validation, selection and insertion are synchronous: no partial record exists.
       const id = ++nextId;
       const reference = `SRK-${now.getTime().toString(36).toUpperCase()}-${id}`;
@@ -164,7 +164,7 @@ export function createBookingService(clock: () => Date = () => new Date(), initi
     snapshot(): BookingState { return { nextId, bookings: records.map(copyBooking) }; },
     cancel(id: string): Cancellation {
       const booking = records.find(record => record.id === id);
-      if (!booking) return { ok: false, error: 'Bandlov topilmadi.' };
+      if (!booking) return { ok: false, error: 'Booking not found.' };
       booking.status = 'cancelled';
       return { ok: true, booking: copyBooking(booking) };
     },

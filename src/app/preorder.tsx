@@ -38,7 +38,7 @@ export default function PreorderScreen() {
   async function confirm(withDishes: boolean) {
     const result = await draft.finish(withDishes ? selection : []);
     if (result.ok) router.dismissTo('/booking');
-    else setMessage(result.unavailable ? 'Mos bo‘sh stol qolmadi. Orqaga qaytib, boshqa vaqtni tanlang.' : '');
+    else setMessage(result.unavailable ? 'No suitable table is available. Go back and choose another time.' : '');
   }
 
   if (draft.storage.status !== 'ready') return <Screen><StorageStatus /></Screen>;
@@ -46,9 +46,9 @@ export default function PreorderScreen() {
   if (!draft.hasDraft) {
     return (
       <Screen>
-        <Text accessibilityRole="header" style={styles.title}>Avval bandlov ma'lumotlarini kiriting</Text>
-        <Text style={styles.body}>Sana, vaqt va mehmonlar sonini tanlab, bo‘sh stolni tekshiring.</Text>
-        <ActionButton label="Stol band qilish" onPress={() => { draft.reset(); router.replace('/booking'); }} />
+        <Text accessibilityRole="header" style={styles.title}>Enter your booking details first</Text>
+        <Text style={styles.body}>Choose a date, time and party size, then check table availability.</Text>
+        <ActionButton label="Book a table" onPress={() => { draft.reset(); router.replace('/booking'); }} />
       </Screen>
     );
   }
@@ -56,29 +56,29 @@ export default function PreorderScreen() {
   return (
     <Screen>
       <StorageStatus />
-      <ActionButton secondary label="Orqaga" onPress={goBack} />
+      <ActionButton secondary label="Back" onPress={goBack} />
       <View style={styles.section}>
-        <Text accessibilityRole="header" style={styles.title}>Taom tanlash</Text>
-        <Text style={styles.body}>{draft.form.date} · {draft.form.time} · {draft.form.guests} kishi</Text>
-        <Text style={styles.note}>Taom buyurtmasi ixtiyoriy. Narxlar namuna sifatida berilgan.</Text>
+        <Text accessibilityRole="header" style={styles.title}>Choose dishes</Text>
+        <Text style={styles.body}>{draft.form.date} · {draft.form.time} · {draft.form.guests} {draft.form.guests === 1 ? 'guest' : 'guests'}</Text>
+        <Text style={styles.note}>Pre-ordering food is optional. Prices are sample prices.</Text>
       </View>
 
-      {!allowed && <Text accessibilityRole="alert" style={styles.error}>Taomlarni kamida 2 soat oldin buyurtma qilish kerak. Orqaga qaytib vaqtni o‘zgartiring yoki taomsiz tasdiqlang.</Text>}
+      {!allowed && <Text accessibilityRole="alert" style={styles.error}>Pre-orders require at least 2 hours of notice. Go back to change the time or confirm without food.</Text>}
       {allowed && menuItems.map(item => {
         const quantity = draft.quantities[item.id] ?? 0;
         return (
           <View key={item.id} style={styles.card}>
             <DishImage source={item.image.source} label={item.image.label} />
             <Text style={styles.name}>{item.name}</Text>
-            <Text style={styles.body}>{formatPrice(item.priceUZS)} · {item.preparationMinutes} daqiqa</Text>
+            <Text style={styles.body}>{formatPrice(item.priceUZS)} · {item.preparationMinutes} minutes</Text>
             <View style={styles.controls}>
-              <Pressable accessibilityRole="button" accessibilityLabel={`${item.name} sonini kamaytirish`}
+              <Pressable accessibilityRole="button" accessibilityLabel={`${item.name}: decrease quantity`}
                 accessibilityState={{ disabled: quantity === 0 || draft.storage.busy }} disabled={quantity === 0 || draft.storage.busy}
                 onPress={() => changeQuantity(item.id, -1)} style={[styles.quantityButton, quantity === 0 && styles.disabled]}>
                 <Text style={styles.symbol}>−</Text>
               </Pressable>
-              <Text accessibilityLiveRegion="polite" style={styles.count}>{quantity} ta</Text>
-              <Pressable accessibilityRole="button" accessibilityLabel={`${item.name} sonini oshirish`}
+              <Text accessibilityLiveRegion="polite" style={styles.count}>{quantity} selected</Text>
+              <Pressable accessibilityRole="button" accessibilityLabel={`${item.name}: increase quantity`}
                 disabled={draft.storage.busy} accessibilityState={{ disabled: draft.storage.busy }}
                 onPress={() => changeQuantity(item.id, 1)} style={styles.quantityButton}>
                 <Text style={styles.symbol}>+</Text>
@@ -89,17 +89,17 @@ export default function PreorderScreen() {
       })}
 
       <View style={styles.card} accessibilityLiveRegion="polite">
-        <Text accessibilityRole="header" style={styles.name}>Tanlangan taomlar</Text>
-        {!priced.items.length && <Text style={styles.note}>Taom tanlanmagan. Taomsiz bandlov qilishingiz mumkin.</Text>}
+        <Text accessibilityRole="header" style={styles.name}>Selected dishes</Text>
+        {!priced.items.length && <Text style={styles.note}>No dishes selected. You can book a table without food.</Text>}
         {priced.items.map(item => <Text key={item.menuItemId} style={styles.body}>{item.name} × {item.quantity} — {formatPrice(item.subtotalUZS)}</Text>)}
-        <Text style={styles.total}>Jami: {formatPrice(priced.totalUZS)}</Text>
+        <Text style={styles.total}>Total: {formatPrice(priced.totalUZS)}</Text>
       </View>
 
       {!!(message || priced.error) && <Text accessibilityRole="alert" style={styles.error}>{message || priced.error}</Text>}
       {Object.entries(draft.errors).filter(([, value]) => value).map(([key, value]) => <Text key={key} accessibilityRole="alert" style={styles.error}>{value}</Text>)}
-      {allowed && priced.items.length > 0 && <ActionButton disabled={draft.storage.busy} label="Taomlar bilan tasdiqlash" onPress={() => { void confirm(true); }} />}
-      <ActionButton disabled={draft.storage.busy} secondary label="Taomsiz tasdiqlash" onPress={() => { void confirm(false); }} />
-      <Text style={styles.note}>Demo: bandlov va mahalliy oshxona xulosasi shu qurilmada saqlanadi.</Text>
+      {allowed && priced.items.length > 0 && <ActionButton disabled={draft.storage.busy} label="Confirm with food" onPress={() => { void confirm(true); }} />}
+      <ActionButton disabled={draft.storage.busy} secondary label="Confirm without food" onPress={() => { void confirm(false); }} />
+      <Text style={styles.note}>Demo bookings and local kitchen summaries are saved on this device.</Text>
     </Screen>
   );
 }
