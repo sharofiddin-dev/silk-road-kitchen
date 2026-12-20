@@ -10,6 +10,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test:booking": "node --test --test-isolation=none tests/booking.test.cjs",
+    "test:preorder": "node --test --test-isolation=none tests/preorder.test.cjs",
+    "test": "node --test --test-isolation=none tests/booking.test.cjs tests/preorder.test.cjs",
     "export:web": "expo export --platform web"
   },
   "dependencies": {

@@ -4,9 +4,11 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { ActionButton } from '../../components/action-button';
 import { Screen } from '../../components/screen';
 import { colors, headingFont } from '../../theme';
+import { useBookingDraft } from '../../state/booking-draft';
 
 export default function HomeScreen() {
   const router = useRouter();
+  const draft = useBookingDraft();
 
   return (
     <Screen>
@@ -32,7 +34,7 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.actions}>
-        <ActionButton label="Stol band qilish" onPress={() => router.push('/booking')} />
+        <ActionButton label="Stol band qilish" onPress={() => { draft.reset(); router.push('/booking'); }} />
         <ActionButton secondary label="Menyuni ko'rish" onPress={() => router.push('/menu')} />
       </View>
     </Screen>

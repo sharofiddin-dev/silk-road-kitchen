@@ -1,3 +1,5 @@
+import { preparePreOrder, type KitchenTicket, type PreOrder, type SelectedDish } from './preorder';
+
 export type Customer = { id: string; name: string; phone: string };
 export type Table = { id: string; number: number; seats: number };
 export type Booking = {
@@ -9,10 +11,12 @@ export type Booking = {
   time: string;
   guests: number;
   status: 'requested' | 'confirmed' | 'cancelled';
+  preOrder?: PreOrder;
+  kitchenTicket?: KitchenTicket;
 };
 export type Slot = { date: string; time: string; guests: number };
 export type BookingInput = Slot & { name: string; phone: string };
-export type FormErrors = Partial<Record<keyof BookingInput, string>>;
+export type FormErrors = Partial<Record<keyof BookingInput | 'preOrder', string>>;
 
 export const tables: Table[] = [2, 2, 4, 4, 6, 6].map((seats, i) => ({
   id: `table-${i + 1}`, number: i + 1, seats,
@@ -99,6 +103,13 @@ export type Confirmation =
   | { ok: true; booking: Booking }
   | { ok: false; errors: FormErrors; alternatives: string[]; unavailable: boolean };
 
+export function copyBooking(booking: Booking): Booking {
+  return { ...booking, customer: { ...booking.customer },
+    ...(booking.preOrder ? { preOrder: { ...booking.preOrder, items: booking.preOrder.items.map(item => ({ ...item })) } } : {}),
+    ...(booking.kitchenTicket ? { kitchenTicket: { ...booking.kitchenTicket, items: booking.kitchenTicket.items.map(item => ({ ...item })) } } : {}),
+  };
+}
+
 // This store lasts for this JS application session only. No backend is contacted.
 export function createBookingService(clock: () => Date = () => new Date()) {
   const records: Booking[] = [];
@@ -113,12 +124,14 @@ export function createBookingService(clock: () => Date = () => new Date()) {
       const table = findFreeTable(slot, records, now);
       return { errors, table, alternatives: table ? [] : alternativeTimes(slot, records, now) };
     },
-    confirm(input: BookingInput, submissionId: string): Confirmation {
+    confirm(input: BookingInput, submissionId: string, selection: readonly SelectedDish[] = []): Confirmation {
       const previous = submissions.get(submissionId);
-      if (previous) return { ok: true, booking: previous };
+      if (previous) return { ok: true, booking: copyBooking(previous) };
       const now = clock();
       const errors = validateBooking(input, now);
       if (Object.keys(errors).length) return { ok: false, errors, alternatives: [], unavailable: false };
+      const prepared = preparePreOrder(`booking-${nextId + 1}`, selection, slotStart(input.date, input.time)!, now);
+      if (prepared.error) return { ok: false, errors: { preOrder: prepared.error }, alternatives: [], unavailable: false };
       const table = findFreeTable(input, records, now);
       if (!table) return { ok: false, errors: {}, alternatives: alternativeTimes(input, records, now), unavailable: true };
       // Validation, selection and insertion are synchronous: no partial record exists.
@@ -128,14 +141,19 @@ export function createBookingService(clock: () => Date = () => new Date()) {
         id: `booking-${id}`, reference,
         customer: { id: `customer-${id}`, name: input.name.trim(), phone: normalizePhone(input.phone) },
         tableId: table.id, date: input.date, time: input.time, guests: input.guests, status: 'confirmed',
+        ...(prepared.order ? { preOrder: prepared.order, kitchenTicket: {
+          bookingReference: reference, arrival: slotStart(input.date, input.time)!.toISOString(),
+          cookingStart: prepared.order.cookingStart,
+          items: prepared.order.items.map(item => ({ name: item.name, quantity: item.quantity })),
+        } } : {}),
       };
       records.push(booking);
       submissions.set(submissionId, booking);
-      return { ok: true, booking };
+      return { ok: true, booking: copyBooking(booking) };
     },
     // Return copies so callers cannot accidentally alter availability records.
     list(): Booking[] {
-      return records.map((record) => ({ ...record, customer: { ...record.customer } }));
+      return records.map(copyBooking);
     },
   };
 }

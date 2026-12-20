@@ -53,9 +53,10 @@ than an inheritance hierarchy.
 |---|---|
 | Customer | id, name, phone |
 | Table | id, number, seats; isFree(date, time) |
-| Booking | id, reference, customerId, tableId, date, time, guests, status; confirm(), cancel() |
-| PreOrder | id, bookingId, items; total(), cookingStart(bookingDateTime) |
-| OrderItem | menuItemId, quantity; subtotal() |
+| Booking | id, reference, embedded customer, tableId, date, time, guests, status, optional preOrder and kitchenTicket |
+| PreOrder | id, bookingId, items, totalUZS, cookingStart; prepared by pure functions |
+| OrderItem | menuItemId, quantity, snapshot name/unitPriceUZS/preparationMinutes, subtotalUZS |
+| KitchenTicket | bookingReference, arrival, cookingStart, dish names and quantities; local demo |
 | MenuItem | id, name, description, category, priceUZS, preparationMinutes, image |
 
 - Booking status is `requested`, `confirmed` or `cancelled`.
@@ -82,6 +83,17 @@ seven locally bundled AI-generated sample photographs to replace placeholders.
 Full prompts and provenance: `assets/images/README.md`.
 The user requested smaller images: the app now bundles 960×640 JPEG derivatives
 at quality 82, with compact display heights. No image library was added.
+
+## Phase 4 decisions
+
+Choices are agreed: a separate pre-order screen, optional table-only confirmation,
+plus/minus quantities with zero removing a row, and the two-hour deadline checked
+at entry and final confirmation. Confirmed orders include price/preparation
+snapshots and an explicitly local kitchen ticket. Details are in
+`specs/2026-12-20-preorder/requirements.md`. The user approved the files and the
+feature is implemented with an in-app React context draft and pure rule helpers.
+27 tests, TypeScript and web export pass; interaction/native checks remain pending.
+No new package was added. The test loader uses the existing TypeScript compiler.
 
 ## Running the app
 - `npx expo start`, then scan the QR code with the Expo Go app,

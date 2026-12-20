@@ -53,13 +53,15 @@ and merged on its own.
 - [ ] Remaining detailed browser/device checks
 
 ## Phase 4 — Pre-order
-- [ ] Write and approve this phase's three feature spec files
-- [ ] Add and remove dishes, change positive integer quantities, show UZS total
-- [ ] Keep pre-order optional; require at least one item when one is attached
-- [ ] Enforce the two-hour deadline at entry and again at confirmation
-- [ ] Create the booking and pre-order together without partial saved records
-- [ ] Generate a local kitchen ticket with quantities and cooking start time
-- [ ] Show confirmation summary and validate the Friday 19:00 lab scenario
+- [x] Review `specs/2026-12-20-preorder/`
+- [x] Write and approve this phase's three feature spec files
+- [x] Implement dish quantities and UZS total (manual UI checks pending)
+- [x] Keep pre-order optional; require at least one item when one is attached
+- [x] Enforce the two-hour deadline at entry and again at confirmation
+- [x] Create the booking and pre-order together without partial saved records
+- [x] Generate a local kitchen ticket with quantities and cooking start time
+- [x] Implement confirmation summary and test Friday 19:00 totals/timing in service
+- [ ] Manual browser/native checks and user acceptance
 
 ## Phase 5 — My Bookings
 - [ ] Write and approve this phase's three feature spec files

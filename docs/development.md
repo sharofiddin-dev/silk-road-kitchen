@@ -19,12 +19,21 @@ Pastda Bosh sahifa, Menyu va Buyurtmalarim tablari bor.
 
 Bandlovni tekshirish: kelajakdagi sanani YYYY-MM-DD shaklida yozing, vaqt va
 mehmonlar sonini tanlang, ism va +998 telefon kiriting. Mavjudlikni tekshirish,
-keyin Bandlovni tasdiqlash tugmalarini bosing. Raqam, stol va 2 soatlik bandlov
+keyin Taomsiz tasdiqlash yoki Taom tanlash tugmasini bosing. Raqam, stol va 2 soatlik bandlov
 xulosasi chiqadi. Bandlovlar ilova ichida navigatsiya qilganda saqlanadi, lekin
 to'liq qayta yuklash/yopish ularni o'chiradi. Restoranga haqiqiy xabar yuborilmaydi.
 Buyurtmalarim ro'yxati va doimiy saqlash hali keyingi bosqichda.
 
 Qoidalar testi (o'rnatilgan Node.js 24 bilan): `npm run test:booking` — 14 ta test.
+
+Oldindan buyurtma: kelish vaqtidan kamida 2 soat oldin Taom tanlash sahifasiga
+o'ting, +/− bilan sonlarni tanlang, jami narxni tekshirib Taomlar bilan tasdiqlashni
+bosing. 1 palov + 2 achchiq-chuchuk = 85 000 so'm. 19:00 kelish uchun 17:00 gacha
+tasdiqlash mumkin, mahalliy oshxona xulosasida pishirish 18:00 da boshlanadi.
+Taomsiz tasdiqlash ham bor. Xulosa demo bo'lib, haqiqiy oshxonaga yuborilmaydi.
+Orqaga qaytish tanlovlarni saqlaydi; Home'dan yangi bandlov boshlash draftni tozalaydi.
+`/preorder` bevosita ochilsa, avval forma to'ldirishni so'raydi.
+`npm test` — jami 27 test; `npm run test:preorder` — 13 yangi test.
 
 Menyu bosqichi: Menyu tabida 4 toifa va 6 ta taom bor. Kartani bosganda taomning
 tavsifi, narxi va tayyorlash vaqti ochiladi. Orqaga tugmasi menyuga qaytaradi.
@@ -52,6 +61,6 @@ Quyidagi tarmoq cheklovi faqat avvalgi agent o'rnatish urinishlariga tegishli:
   (2026-12-20 kuni ko'rildi). Faqat shu bosqichga kerakli paketlar kiritildi.
 - Kutubxonalar o'rnatilgach, Expo mosligini va haqiqiy runtime'ni tekshirish kerak.
 - Yetti AI namuna rasmi ilovaga joylandi. Ular real restoran fotosuratlari emas.
-- Bandlov hozircha lokal demo; doimiy saqlash va oldindan taom buyurtmasi keyingi
-  bosqichlarda. Restoran yoki oshxonaga haqiqiy xabar yuborilmaydi.
+- Bandlov va oldindan buyurtma lokal demo; doimiy saqlash keyingi bosqichda.
+  Restoran yoki oshxonaga haqiqiy xabar yuborilmaydi.
 - Qo'lda chizilgan wireframe va UML suratlari hali qo'shilmagan.

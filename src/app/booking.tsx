@@ -1,17 +1,14 @@
 import { useRouter } from 'expo-router';
-import { useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { ActionButton } from '../components/action-button';
 import { Screen } from '../components/screen';
+import { ConfirmedPreorder } from '../components/confirmed-preorder';
+import { useBookingDraft } from '../state/booking-draft';
 import {
-  type Availability, type Booking, type BookingInput, type FormErrors,
-  bookingService, bookingTimes, endTime, tables,
+  type BookingInput, bookingTimes, endTime, tables,
 } from '../services/booking';
 import { colors, headingFont } from '../theme';
-
-const emptyForm: BookingInput = { date: '', time: '', guests: 2, name: '', phone: '+998' };
-let formSequence = 0;
 
 function FieldError({ text }: { text?: string }) {
   return text ? <Text accessibilityRole="alert" style={styles.error}>{text}</Text> : null;
@@ -29,57 +26,22 @@ function Choice({ label, selected, onPress }: { label: string; selected: boolean
 
 export default function BookingScreen() {
   const router = useRouter();
-  const [form, setForm] = useState<BookingInput>(emptyForm);
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [availability, setAvailability] = useState<Availability>();
-  const [confirmed, setConfirmed] = useState<Booking>();
-  const submission = useRef('');
-  const submitted = useRef(false);
-
-  function changeSlot(change: Partial<BookingInput>) {
-    setForm((previous) => ({ ...previous, ...change }));
-    setAvailability(undefined);
-    setErrors({});
-  }
+  const draft = useBookingDraft();
+  const { form, errors, availability, confirmed } = draft;
+  const changeSlot = draft.updateForm;
+  const checkAvailability = draft.check;
+  const resetForm = draft.reset;
 
   function changeCustomer(key: 'name' | 'phone', value: string) {
-    setForm((previous) => ({ ...previous, [key]: value }));
-    setErrors((previous) => ({ ...previous, [key]: undefined }));
+    draft.updateForm({ [key]: value });
   }
-
-  function checkAvailability(nextForm = form) {
-    const result = bookingService.check(nextForm);
-    setErrors(result.errors);
-    setAvailability(Object.keys(result.errors).length ? undefined : result);
-  }
-
   function chooseAlternative(time: string) {
-    const nextForm = { ...form, time };
-    setForm(nextForm);
-    checkAvailability(nextForm);
+    draft.updateForm({ time });
+    draft.check({ ...form, time });
   }
-
-  function confirm() {
-    if (submitted.current || !availability?.table) return;
-    if (!submission.current) submission.current = `form-${Date.now()}-${++formSequence}`;
-    const result = bookingService.confirm(form, submission.current);
-    if (result.ok) {
-      submitted.current = true;
-      setConfirmed(result.booking);
-    } else {
-      setErrors(result.errors);
-      if (result.unavailable) setAvailability({ errors: {}, alternatives: result.alternatives });
-      else if (result.errors.date || result.errors.time || result.errors.guests) setAvailability(undefined);
-    }
-  }
-
-  function resetForm() {
-    setForm({ ...emptyForm });
-    setErrors({});
-    setAvailability(undefined);
-    setConfirmed(undefined);
-    submission.current = '';
-    submitted.current = false;
+  function confirm() { draft.finish([]); }
+  function chooseDishes() {
+    if (draft.beginPreorder()) router.push('/preorder');
   }
 
   function goBack() {
@@ -103,6 +65,7 @@ export default function BookingScreen() {
           <Text style={styles.body}>Ism: {confirmed.customer.name}</Text>
           <Text style={styles.body}>Telefon: {confirmed.customer.phone}</Text>
         </View>
+        <ConfirmedPreorder booking={confirmed} />
         <Text style={styles.note}>Bu demo bandlov. Sahifa qayta yuklansa yoki ilova yopilsa, bandlovlar o‘chadi. Restoranga xabar yuborilmaydi.</Text>
         <ActionButton label="Bosh sahifaga qaytish" onPress={() => router.replace('/')} />
         <ActionButton secondary label="Yana stol band qilish" onPress={resetForm} />
@@ -174,7 +137,8 @@ export default function BookingScreen() {
                 <Text style={styles.body}>{availability.table.number}-stol, {availability.table.seats} kishilik</Text>
                 <Text style={styles.body}>{form.date} · {form.time}–{endTime(form.time)}</Text>
                 <Text style={styles.note}>Stol tasdiqlash paytida yana tekshiriladi.</Text>
-                <ActionButton label="Bandlovni tasdiqlash" onPress={confirm} />
+                <ActionButton label="Taom tanlash" onPress={chooseDishes} />
+                <ActionButton secondary label="Taomsiz tasdiqlash" onPress={confirm} />
               </>
             ) : (
               <>

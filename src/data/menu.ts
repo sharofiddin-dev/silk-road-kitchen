@@ -1,56 +1,19 @@
 import type { ImageSourcePropType } from 'react-native';
+import { menuCatalog, type MenuDish } from './catalog';
+export { menuCategories } from './catalog';
 
-export const menuCategories = ['Asosiy taomlar', 'Pishiriqlar', 'Salatlar', 'Ichimliklar'] as const;
-
-export type MenuItem = {
-  id: string;
-  name: string;
-  description: string;
-  category: (typeof menuCategories)[number];
-  priceUZS: number;
-  preparationMinutes: number;
-  image: { kind: 'generated'; label: string; source: ImageSourcePropType };
+export type MenuItem = MenuDish & { image: { kind: 'generated'; label: string; source: ImageSourcePropType } };
+const images: Record<string, ImageSourcePropType> = {
+  palov: require('../../assets/images/palov.jpg'),
+  lagmon: require('../../assets/images/lagmon.jpg'),
+  somsa: require('../../assets/images/somsa.jpg'),
+  'achchiq-chuchuk': require('../../assets/images/achchiq-chuchuk.jpg'),
+  suzma: require('../../assets/images/suzma.jpg'),
+  'kok-choy': require('../../assets/images/kok-choy.jpg'),
 };
-
-export const menuItems: MenuItem[] = [
-  {
-    id: 'palov', name: 'Palov', category: 'Asosiy taomlar',
-    description: "Guruch, sabzi va go'sht bilan tayyorlanadigan an'anaviy o'zbek taomi.",
-    priceUZS: 45000, preparationMinutes: 60,
-    image: { kind: 'generated', label: 'Palovning namuna rasmi', source: require('../../assets/images/palov.jpg') },
-  },
-  {
-    id: 'lagmon', name: "Lag'mon", category: 'Asosiy taomlar',
-    description: "Cho'zma ugra, sabzavot va go'shtli qayla bilan tortiladigan taom.",
-    priceUZS: 40000, preparationMinutes: 30,
-    image: { kind: 'generated', label: "Lag'monning namuna rasmi", source: require('../../assets/images/lagmon.jpg') },
-  },
-  {
-    id: 'somsa', name: 'Somsa', category: 'Pishiriqlar',
-    description: "Go'sht va piyozli masalliq solingan, qizarib pishgan xamirli pishiriq.",
-    priceUZS: 12000, preparationMinutes: 25,
-    image: { kind: 'generated', label: 'Somsaning namuna rasmi', source: require('../../assets/images/somsa.jpg') },
-  },
-  {
-    id: 'achchiq-chuchuk', name: 'Achchiq-chuchuk', category: 'Salatlar',
-    description: "Yupqa to'g'ralgan pomidor va piyozdan tayyorlangan salat.",
-    priceUZS: 20000, preparationMinutes: 10,
-    image: { kind: 'generated', label: 'Achchiq-chuchukning namuna rasmi', source: require('../../assets/images/achchiq-chuchuk.jpg') },
-  },
-  {
-    id: 'suzma', name: 'Suzma', category: 'Salatlar',
-    description: "Suzilgan qatiq va ko'katlar bilan dasturxonga tortiladigan yegulik.",
-    priceUZS: 15000, preparationMinutes: 5,
-    image: { kind: 'generated', label: 'Suzmaning namuna rasmi', source: require('../../assets/images/suzma.jpg') },
-  },
-  {
-    id: 'kok-choy', name: "Ko'k choy", category: 'Ichimliklar',
-    description: "Choynakda damlangan issiq ko'k choy.",
-    priceUZS: 8000, preparationMinutes: 5,
-    image: { kind: 'generated', label: "Ko'k choyning namuna rasmi", source: require('../../assets/images/kok-choy.jpg') },
-  },
-];
-
+export const menuItems: MenuItem[] = menuCatalog.map(dish => ({ ...dish,
+  image: { kind: 'generated', label: dish.name + ' ? namuna rasm', source: images[dish.id] },
+}));
 export function findMenuItem(id: string | undefined) {
-  return menuItems.find((item) => item.id === id);
+  return menuItems.find(item => item.id === id);
 }
