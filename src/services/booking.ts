@@ -11,12 +11,13 @@ export type Booking = {
   time: string;
   guests: number;
   status: 'requested' | 'confirmed' | 'cancelled';
+  submissionId?: string;
   preOrder?: PreOrder;
   kitchenTicket?: KitchenTicket;
 };
 export type Slot = { date: string; time: string; guests: number };
 export type BookingInput = Slot & { name: string; phone: string };
-export type FormErrors = Partial<Record<keyof BookingInput | 'preOrder', string>>;
+export type FormErrors = Partial<Record<keyof BookingInput | 'preOrder' | 'storage', string>>;
 
 export const tables: Table[] = [2, 2, 4, 4, 6, 6].map((seats, i) => ({
   id: `table-${i + 1}`, number: i + 1, seats,
@@ -103,6 +104,9 @@ export type Confirmation =
   | { ok: true; booking: Booking }
   | { ok: false; errors: FormErrors; alternatives: string[]; unavailable: boolean };
 
+export type BookingState = { nextId: number; bookings: Booking[] };
+export type Cancellation = { ok: true; booking: Booking } | { ok: false; error: string };
+
 export function copyBooking(booking: Booking): Booking {
   return { ...booking, customer: { ...booking.customer },
     ...(booking.preOrder ? { preOrder: { ...booking.preOrder, items: booking.preOrder.items.map(item => ({ ...item })) } } : {}),
@@ -111,10 +115,11 @@ export function copyBooking(booking: Booking): Booking {
 }
 
 // This store lasts for this JS application session only. No backend is contacted.
-export function createBookingService(clock: () => Date = () => new Date()) {
-  const records: Booking[] = [];
+export function createBookingService(clock: () => Date = () => new Date(), initial?: BookingState) {
+  const records: Booking[] = initial?.bookings.map(copyBooking) ?? [];
   const submissions = new Map<string, Booking>();
-  let nextId = 0;
+  for (const record of records) if (record.submissionId) submissions.set(record.submissionId, record);
+  let nextId = initial?.nextId ?? 0;
 
   return {
     check(slot: Slot): Availability {
@@ -134,11 +139,12 @@ export function createBookingService(clock: () => Date = () => new Date()) {
       if (prepared.error) return { ok: false, errors: { preOrder: prepared.error }, alternatives: [], unavailable: false };
       const table = findFreeTable(input, records, now);
       if (!table) return { ok: false, errors: {}, alternatives: alternativeTimes(input, records, now), unavailable: true };
+      if (nextId >= Number.MAX_SAFE_INTEGER) return { ok: false, errors: { storage: 'Yangi bandlov raqamini yaratib bo‘lmadi.' }, alternatives: [], unavailable: false };
       // Validation, selection and insertion are synchronous: no partial record exists.
       const id = ++nextId;
       const reference = `SRK-${now.getTime().toString(36).toUpperCase()}-${id}`;
       const booking: Booking = {
-        id: `booking-${id}`, reference,
+        id: `booking-${id}`, reference, submissionId,
         customer: { id: `customer-${id}`, name: input.name.trim(), phone: normalizePhone(input.phone) },
         tableId: table.id, date: input.date, time: input.time, guests: input.guests, status: 'confirmed',
         ...(prepared.order ? { preOrder: prepared.order, kitchenTicket: {
@@ -154,6 +160,13 @@ export function createBookingService(clock: () => Date = () => new Date()) {
     // Return copies so callers cannot accidentally alter availability records.
     list(): Booking[] {
       return records.map(copyBooking);
+    },
+    snapshot(): BookingState { return { nextId, bookings: records.map(copyBooking) }; },
+    cancel(id: string): Cancellation {
+      const booking = records.find(record => record.id === id);
+      if (!booking) return { ok: false, error: 'Bandlov topilmadi.' };
+      booking.status = 'cancelled';
+      return { ok: true, booking: copyBooking(booking) };
     },
   };
 }

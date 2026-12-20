@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ActionButton } from '../components/action-button';
 import { DishImage } from '../components/dish-image';
 import { Screen } from '../components/screen';
+import { StorageStatus } from '../components/storage-status';
 import { menuItems } from '../data/menu';
 import { slotStart } from '../services/booking';
 import { canPreOrder, priceSelection } from '../services/preorder';
@@ -23,6 +24,7 @@ export default function PreorderScreen() {
   function goBack() { router.dismissTo('/booking'); }
 
   function changeQuantity(id: string, delta: number) {
+    if (draft.storage.busy) return;
     const next = { ...draft.quantities };
     const quantity = (next[id] ?? 0) + delta;
     if (quantity < 0) return;
@@ -33,11 +35,13 @@ export default function PreorderScreen() {
     setMessage('');
   }
 
-  function confirm(withDishes: boolean) {
-    const result = draft.finish(withDishes ? selection : []);
+  async function confirm(withDishes: boolean) {
+    const result = await draft.finish(withDishes ? selection : []);
     if (result.ok) router.dismissTo('/booking');
     else setMessage(result.unavailable ? 'Mos bo‘sh stol qolmadi. Orqaga qaytib, boshqa vaqtni tanlang.' : '');
   }
+
+  if (draft.storage.status !== 'ready') return <Screen><StorageStatus /></Screen>;
 
   if (!draft.hasDraft) {
     return (
@@ -51,6 +55,7 @@ export default function PreorderScreen() {
 
   return (
     <Screen>
+      <StorageStatus />
       <ActionButton secondary label="Orqaga" onPress={goBack} />
       <View style={styles.section}>
         <Text accessibilityRole="header" style={styles.title}>Taom tanlash</Text>
@@ -68,12 +73,13 @@ export default function PreorderScreen() {
             <Text style={styles.body}>{formatPrice(item.priceUZS)} · {item.preparationMinutes} daqiqa</Text>
             <View style={styles.controls}>
               <Pressable accessibilityRole="button" accessibilityLabel={`${item.name} sonini kamaytirish`}
-                accessibilityState={{ disabled: quantity === 0 }} disabled={quantity === 0}
+                accessibilityState={{ disabled: quantity === 0 || draft.storage.busy }} disabled={quantity === 0 || draft.storage.busy}
                 onPress={() => changeQuantity(item.id, -1)} style={[styles.quantityButton, quantity === 0 && styles.disabled]}>
                 <Text style={styles.symbol}>−</Text>
               </Pressable>
               <Text accessibilityLiveRegion="polite" style={styles.count}>{quantity} ta</Text>
               <Pressable accessibilityRole="button" accessibilityLabel={`${item.name} sonini oshirish`}
+                disabled={draft.storage.busy} accessibilityState={{ disabled: draft.storage.busy }}
                 onPress={() => changeQuantity(item.id, 1)} style={styles.quantityButton}>
                 <Text style={styles.symbol}>+</Text>
               </Pressable>
@@ -91,9 +97,9 @@ export default function PreorderScreen() {
 
       {!!(message || priced.error) && <Text accessibilityRole="alert" style={styles.error}>{message || priced.error}</Text>}
       {Object.entries(draft.errors).filter(([, value]) => value).map(([key, value]) => <Text key={key} accessibilityRole="alert" style={styles.error}>{value}</Text>)}
-      {allowed && priced.items.length > 0 && <ActionButton label="Taomlar bilan tasdiqlash" onPress={() => confirm(true)} />}
-      <ActionButton secondary label="Taomsiz tasdiqlash" onPress={() => confirm(false)} />
-      <Text style={styles.note}>Demo: bandlov va oshxona xulosasi shu qurilmada vaqtincha saqlanadi.</Text>
+      {allowed && priced.items.length > 0 && <ActionButton disabled={draft.storage.busy} label="Taomlar bilan tasdiqlash" onPress={() => { void confirm(true); }} />}
+      <ActionButton disabled={draft.storage.busy} secondary label="Taomsiz tasdiqlash" onPress={() => { void confirm(false); }} />
+      <Text style={styles.note}>Demo: bandlov va mahalliy oshxona xulosasi shu qurilmada saqlanadi.</Text>
     </Screen>
   );
 }

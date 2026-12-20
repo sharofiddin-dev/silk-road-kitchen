@@ -6,6 +6,12 @@ Phase 1 source is in `src/`. See [docs/development.md](docs/development.md) for
 installation, launch commands and current validation blockers. TypeScript and
 web export pass; device and visual checks remain pending.
 
+The app now includes menu browsing, local table booking, optional pre-orders,
+persistent My Bookings and cancellation. AsyncStorage saves bookings on the same
+device/browser; kitchen tickets are local demo summaries. All 44 tests pass.
+For final screenshots, hand-drawn design evidence and eClass submission, follow
+[the submission checklist](docs/submission.md).
+
 Silk Road Kitchen is a busy family restaurant in Tashkent. On Friday and Saturday
 evenings every table is taken, and guests wait 40 minutes for plov that takes an
 hour to cook. The restaurant wants a mobile app.

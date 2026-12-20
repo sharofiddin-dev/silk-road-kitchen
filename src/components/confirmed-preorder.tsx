@@ -23,6 +23,7 @@ export function ConfirmedPreorder({ booking }: { booking: Booking }) {
       {booking.kitchenTicket && (
         <View style={styles.panel}>
           <Text accessibilityRole="header" style={styles.heading}>Mahalliy oshxona xulosasi</Text>
+          {booking.status === 'cancelled' && <Text style={styles.body}>Bekor qilingan bandlovning tarixiy xulosasi.</Text>}
           <Text style={styles.body}>Bandlov: {booking.kitchenTicket.bookingReference}</Text>
           <Text style={styles.body}>Kelish: {localTime(booking.kitchenTicket.arrival)}</Text>
           {booking.kitchenTicket.items.map((item, index) => <Text key={index} style={styles.body}>{item.name}: {item.quantity} ta</Text>)}

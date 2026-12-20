@@ -6,18 +6,24 @@ type Props = {
   label: string;
   onPress: () => void;
   secondary?: boolean;
+  disabled?: boolean;
+  accessibilityLabel?: string;
+  expanded?: boolean;
 };
 
-export function ActionButton({ label, onPress, secondary = false }: Props) {
+export function ActionButton({ label, onPress, secondary = false, disabled = false, accessibilityLabel, expanded }: Props) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ disabled, ...(expanded !== undefined ? { expanded } : {}) }}
+      disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
         secondary && styles.secondary,
         pressed && styles.pressed,
+        disabled && styles.pressed,
       ]}>
       <Text style={[styles.label, secondary && styles.secondaryLabel]}>{label}</Text>
     </Pressable>

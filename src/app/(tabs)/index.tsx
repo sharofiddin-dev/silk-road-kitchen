@@ -34,7 +34,7 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.actions}>
-        <ActionButton label="Stol band qilish" onPress={() => { draft.reset(); router.push('/booking'); }} />
+        <ActionButton disabled={draft.storage.busy} label="Stol band qilish" onPress={() => { draft.reset(); router.push('/booking'); }} />
         <ActionButton secondary label="Menyuni ko'rish" onPress={() => router.push('/menu')} />
       </View>
     </Screen>

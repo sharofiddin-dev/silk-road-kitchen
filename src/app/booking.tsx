@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput,
 import { ActionButton } from '../components/action-button';
 import { Screen } from '../components/screen';
 import { ConfirmedPreorder } from '../components/confirmed-preorder';
+import { StorageStatus } from '../components/storage-status';
 import { useBookingDraft } from '../state/booking-draft';
 import {
   type BookingInput, bookingTimes, endTime, tables,
@@ -14,9 +15,9 @@ function FieldError({ text }: { text?: string }) {
   return text ? <Text accessibilityRole="alert" style={styles.error}>{text}</Text> : null;
 }
 
-function Choice({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+function Choice({ label, selected, onPress, disabled }: { label: string; selected: boolean; onPress: () => void; disabled?: boolean }) {
   return (
-    <Pressable accessibilityRole="radio" accessibilityState={{ checked: selected }}
+    <Pressable disabled={disabled} accessibilityRole="radio" accessibilityState={{ checked: selected, disabled }}
       accessibilityLabel={label} onPress={onPress}
       style={({ pressed }) => [styles.choice, selected && styles.selected, pressed && styles.pressed]}>
       <Text style={[styles.choiceText, selected && styles.selectedText]}>{label}</Text>
@@ -39,7 +40,7 @@ export default function BookingScreen() {
     draft.updateForm({ time });
     draft.check({ ...form, time });
   }
-  function confirm() { draft.finish([]); }
+  function confirm() { void draft.finish([]); }
   function chooseDishes() {
     if (draft.beginPreorder()) router.push('/preorder');
   }
@@ -49,12 +50,14 @@ export default function BookingScreen() {
     else router.replace('/');
   }
 
+  if (draft.storage.status !== 'ready') return <Screen><StorageStatus /><ActionButton secondary label="Orqaga" onPress={goBack} /></Screen>;
+
   if (confirmed) {
     const table = tables.find((item) => item.id === confirmed.tableId)!;
     return (
       <Screen>
         <Text style={styles.eyebrow}>SILK ROAD KITCHEN</Text>
-        <Text accessibilityRole="header" style={styles.title}>Bandlov tasdiqlandi</Text>
+        <Text accessibilityRole="header" style={styles.title}>{confirmed.status === 'cancelled' ? 'Bandlov bekor qilingan' : 'Bandlov tasdiqlandi'}</Text>
         <View style={styles.panel}>
           <Text style={styles.label}>Bandlov raqami</Text>
           <Text selectable style={styles.reference}>{confirmed.reference}</Text>
@@ -66,9 +69,10 @@ export default function BookingScreen() {
           <Text style={styles.body}>Telefon: {confirmed.customer.phone}</Text>
         </View>
         <ConfirmedPreorder booking={confirmed} />
-        <Text style={styles.note}>Bu demo bandlov. Sahifa qayta yuklansa yoki ilova yopilsa, bandlovlar o‘chadi. Restoranga xabar yuborilmaydi.</Text>
+        <Text style={styles.note}>Bandlov shu qurilmada saqlandi. Bu lokal demo; restoranga xabar yuborilmaydi.</Text>
+        <ActionButton label="Buyurtmalarimni ko‘rish" onPress={() => router.replace('/bookings')} />
         <ActionButton label="Bosh sahifaga qaytish" onPress={() => router.replace('/')} />
-        <ActionButton secondary label="Yana stol band qilish" onPress={resetForm} />
+        <ActionButton disabled={draft.storage.busy} secondary label="Yana stol band qilish" onPress={resetForm} />
       </Screen>
     );
   }
@@ -76,6 +80,8 @@ export default function BookingScreen() {
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen>
+        <StorageStatus />
+        <FieldError text={errors.storage} />
         <ActionButton secondary label="Orqaga" onPress={goBack} />
         <View style={styles.field}>
           <Text style={styles.eyebrow}>SILK ROAD KITCHEN</Text>
@@ -85,7 +91,7 @@ export default function BookingScreen() {
 
         <View style={styles.field}>
           <Text nativeID="booking-date-label" style={styles.label}>Sana</Text>
-          <TextInput value={form.date} onChangeText={(date) => changeSlot({ date })}
+          <TextInput editable={!draft.storage.busy} value={form.date} onChangeText={(date) => changeSlot({ date })}
             accessibilityLabel="Sana, YYYY-MM-DD shaklida" accessibilityLabelledBy="booking-date-label"
             placeholder="Masalan: 2027-01-15" placeholderTextColor={colors.muted}
             autoCapitalize="none" autoCorrect={false} maxLength={10} style={styles.input} />
@@ -96,7 +102,7 @@ export default function BookingScreen() {
         <View style={styles.field}>
           <Text style={styles.label}>Vaqt</Text>
           <View accessibilityRole="radiogroup" accessibilityLabel="Bandlov vaqti" style={styles.choices}>
-            {bookingTimes.map((time) => <Choice key={time} label={time} selected={form.time === time} onPress={() => changeSlot({ time })} />)}
+            {bookingTimes.map((time) => <Choice disabled={draft.storage.busy} key={time} label={time} selected={form.time === time} onPress={() => changeSlot({ time })} />)}
           </View>
           <FieldError text={errors.time} />
         </View>
@@ -104,14 +110,14 @@ export default function BookingScreen() {
         <View style={styles.field}>
           <Text style={styles.label}>Mehmonlar soni</Text>
           <View accessibilityRole="radiogroup" accessibilityLabel="Mehmonlar soni" style={styles.choices}>
-            {[1, 2, 3, 4, 5, 6].map((guests) => <Choice key={guests} label={`${guests} kishi`} selected={form.guests === guests} onPress={() => changeSlot({ guests })} />)}
+            {[1, 2, 3, 4, 5, 6].map((guests) => <Choice disabled={draft.storage.busy} key={guests} label={`${guests} kishi`} selected={form.guests === guests} onPress={() => changeSlot({ guests })} />)}
           </View>
           <FieldError text={errors.guests} />
         </View>
 
         <View style={styles.field}>
           <Text nativeID="booking-name-label" style={styles.label}>Ismingiz</Text>
-          <TextInput value={form.name} onChangeText={(value) => changeCustomer('name', value)}
+          <TextInput editable={!draft.storage.busy} value={form.name} onChangeText={(value) => changeCustomer('name', value)}
             accessibilityLabel="Ismingiz" accessibilityLabelledBy="booking-name-label"
             placeholder="Ismingizni kiriting" placeholderTextColor={colors.muted}
             autoComplete="name" style={styles.input} />
@@ -120,14 +126,14 @@ export default function BookingScreen() {
 
         <View style={styles.field}>
           <Text nativeID="booking-phone-label" style={styles.label}>Telefon raqamingiz</Text>
-          <TextInput value={form.phone} onChangeText={(value) => changeCustomer('phone', value)}
+          <TextInput editable={!draft.storage.busy} value={form.phone} onChangeText={(value) => changeCustomer('phone', value)}
             accessibilityLabel="Telefon raqamingiz, +998 bilan boshlanadi" accessibilityLabelledBy="booking-phone-label"
             placeholder="+998 90 123 45 67" placeholderTextColor={colors.muted}
             keyboardType="phone-pad" autoComplete="tel" style={styles.input} />
           <FieldError text={errors.phone} />
         </View>
 
-        <ActionButton label="Mavjudlikni tekshirish" onPress={() => checkAvailability()} />
+        <ActionButton disabled={draft.storage.busy} label="Mavjudlikni tekshirish" onPress={() => checkAvailability()} />
 
         {availability && (
           <View style={styles.panel} accessibilityLiveRegion="polite">
@@ -137,8 +143,8 @@ export default function BookingScreen() {
                 <Text style={styles.body}>{availability.table.number}-stol, {availability.table.seats} kishilik</Text>
                 <Text style={styles.body}>{form.date} · {form.time}–{endTime(form.time)}</Text>
                 <Text style={styles.note}>Stol tasdiqlash paytida yana tekshiriladi.</Text>
-                <ActionButton label="Taom tanlash" onPress={chooseDishes} />
-                <ActionButton secondary label="Taomsiz tasdiqlash" onPress={confirm} />
+                <ActionButton disabled={draft.storage.busy} label="Taom tanlash" onPress={chooseDishes} />
+                <ActionButton disabled={draft.storage.busy} secondary label="Taomsiz tasdiqlash" onPress={confirm} />
               </>
             ) : (
               <>
@@ -149,7 +155,7 @@ export default function BookingScreen() {
             )}
           </View>
         )}
-        <Text style={styles.note}>Demo: bandlovlar faqat ilova ishlayotgan paytda saqlanadi. Sahifani to‘liq yangilash ularni o‘chiradi.</Text>
+        <Text style={styles.note}>Demo: bandlovlar shu qurilmada saqlanadi va qayta ochilganda tiklanadi.</Text>
       </Screen>
     </KeyboardAvoidingView>
   );

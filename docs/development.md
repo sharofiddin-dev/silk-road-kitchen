@@ -1,66 +1,51 @@
-# Ishga tushirish
+# Ishga tushirish va tekshirish
 
-Loyiha papkasi: `restaurant-starter/restaurant-starter` (ikkita ichma-ich papka).
-Terminalni `package.json` turgan ichki papkada oching.
+Loyiha ichki restaurant-starter papkasida. Terminalni package.json yonida oching.
 
 ```powershell
 npm install
-npx expo install --check
+npm test
 npx tsc --noEmit
-npx expo start
+npx expo export --platform web
+npm run web
 ```
 
-Brauzer uchun `w` tugmasini bosing. Android'da Expo Go, iPhone'da Camera orqali
-QR kodni skanerlang. Telefon va kompyuter bir tarmoqda bo'lsin. Telefonda Expo Go
-shu loyihaning Expo SDK versiyasini qo'llab-quvvatlashi kerak.
+Telefonda: npx expo start buyrug?i va SDK 57 bilan mos Expo Go orqali QR kodni oching.
+Android/iPhone uchun mos Expo Go yoki development build talab qilinishi mumkin.
 
-Home'da Menyuni ko'rish Menu tabini, Stol band qilish bandlov formasini ochadi.
-Pastda Bosh sahifa, Menyu va Buyurtmalarim tablari bor.
+## Ilovadagi oqim
 
-Bandlovni tekshirish: kelajakdagi sanani YYYY-MM-DD shaklida yozing, vaqt va
-mehmonlar sonini tanlang, ism va +998 telefon kiriting. Mavjudlikni tekshirish,
-keyin Taomsiz tasdiqlash yoki Taom tanlash tugmasini bosing. Raqam, stol va 2 soatlik bandlov
-xulosasi chiqadi. Bandlovlar ilova ichida navigatsiya qilganda saqlanadi, lekin
-to'liq qayta yuklash/yopish ularni o'chiradi. Restoranga haqiqiy xabar yuborilmaydi.
-Buyurtmalarim ro'yxati va doimiy saqlash hali keyingi bosqichda.
+1. Home ? Stol band qilish. Kelajakdagi sana, vaqt, 1?6 mehmon, ism va +998 telefon kiriting.
+2. Mavjudlikni tekshirish. Taomsiz tasdiqlash yoki Taom tanlashni tanlang.
+3. Taomlar uchun kamida 2 soat qolgan bo?lsin. +/? bilan sonlarni tanlab tasdiqlang.
+4. 19:00 uchun 1 palov + 2 achchiq-chuchuk = 85 000 so?m; pishirish boshlanishi 18:00.
+5. Buyurtmalarimni ko?rish ? Tafsilotlar. Shu manzilda qayta yuklab saqlanganini tekshiring.
+6. Bekor qilish avval tasdiq so?raydi. Saqlangach yozuv Tarix?da qoladi va stol bo?shaydi.
 
-Qoidalar testi (o'rnatilgan Node.js 24 bilan): `npm run test:booking` — 14 ta test.
+Bandlov va taomlar shu qurilmada saqlanadi. Draft forma qayta yuklashda tiklanmaydi.
+Web?da bir xil manzil/port/profildan foydalaning; saqlash origin bo?yicha ajratilgan.
+Xotirani tozalash bandlovlarni o?chiradi. Buzilgan ma?lumot avtomatik o?chirilmaydi:
+yuklash xatosi va Qayta urinish ko?rsatiladi. Saqlash xatosida muvaffaqiyat chiqmaydi.
+Oshxona xulosasi lokal demo; restoran bilan haqiqiy aloqa yoki to?lov yo?q.
 
-Oldindan buyurtma: kelish vaqtidan kamida 2 soat oldin Taom tanlash sahifasiga
-o'ting, +/− bilan sonlarni tanlang, jami narxni tekshirib Taomlar bilan tasdiqlashni
-bosing. 1 palov + 2 achchiq-chuchuk = 85 000 so'm. 19:00 kelish uchun 17:00 gacha
-tasdiqlash mumkin, mahalliy oshxona xulosasida pishirish 18:00 da boshlanadi.
-Taomsiz tasdiqlash ham bor. Xulosa demo bo'lib, haqiqiy oshxonaga yuborilmaydi.
-Orqaga qaytish tanlovlarni saqlaydi; Home'dan yangi bandlov boshlash draftni tozalaydi.
-`/preorder` bevosita ochilsa, avval forma to'ldirishni so'raydi.
-`npm test` — jami 27 test; `npm run test:preorder` — 13 yangi test.
+## Tekshiruv natijalari
 
-Menyu bosqichi: Menyu tabida 4 toifa va 6 ta taom bor. Kartani bosganda taomning
-tavsifi, narxi va tayyorlash vaqti ochiladi. Orqaga tugmasi menyuga qaytaradi.
-Masalan: `/dish/palov`. Home va menyuda ilovaga joylangan AI namuna rasmlari bor;
-rasm manbalari va promptlar `assets/images/README.md` ichida.
-Bu bosqichda taom buyurtma qilish hali qo'shilmagan.
+- npm test: 44 test o?tdi (14 bandlov, 13 oldindan buyurtma, 17 saqlash/bekor qilish).
+- TypeScript va web export o?tdi; barcha 17 marshrut eksport qilindi.
+- Offline Expo SDK moslik tekshiruvi o?tdi.
+- AsyncStorage web API bilan ajratilgan adapter sinovida save/restore/cancel/table-release o?tdi.
+- Home, Menu, dish/palov, booking, preorder, bookings HTTP 200 qaytardi.
+- Haqiqiy brauzer click/reload/layout va Android/iPhone tekshiruvlari hali qayd etilmagan.
+HTTP/adapter testlari brauzerda tugmalarni bosib ko?rishning o?rnini bosmaydi.
 
-## Hozirgi cheklovlar
+## Paketlar va rasmlar
 
-Yangilanish (2026-12-20): foydalanuvchi `npm install` bajardi; paketlar va lockfile
-mavjud. TypeScript tekshiruvi va web export o'tdi. Web server 8081-portda ishlaydi;
-Home, Menu, Bookings va Booking sahifalari HTTP 200 qaytardi. Bu HTTP tekshiruvlar
-tugmalarni brauzerda bosib ko'rish yoki Android/iPhone sinovlarini almashtirmaydi.
-Expo offline moslik tekshiruvi React Native 0.86.3 ni kutmoqda (0.86.2 o'rnatilgan).
-Reanimated/worklets transitive paketlarida ham peer moslik ogohlantirishi bor.
-Native sinovdan oldin versiyalarni Expo tavsiyasiga moslash kerak.
+AsyncStorage 2.2.0, React Native 0.86.3, Reanimated 4.5.1 va Worklets 0.10.1 o?rnatilgan.
+Oldingi ERESOLVE muammosi uchun mos versiyalar package.json va lockfile?da belgilangan.
+Yetti AI namuna rasmi 960?640 JPEG, jami taxminan 1,1 MB. Manbalar va promptlar:
+assets/images/README.md. Ekran balandliklari: Menyu 156, Home 220, tafsilot 240 px.
 
-Quyidagi tarmoq cheklovi faqat avvalgi agent o'rnatish urinishlariga tegishli:
+## Topshirish
 
-- npm registrga kirish bu agent muhitida bloklangan. `create-expo-app` ishlamadi;
-  uning o'rniga minimal konfiguratsiya qo'lda yozildi. Paketlar o'rnatilmadi,
-  dastlab lockfile yaratilmagan edi. Keyingi tekshiruvlar natijasi yuqorida.
-- Paket versiyalari Expo'ning rasmiy default shablonidan olindi:
-  https://raw.githubusercontent.com/expo/expo/main/templates/expo-template-default/package.json
-  (2026-12-20 kuni ko'rildi). Faqat shu bosqichga kerakli paketlar kiritildi.
-- Kutubxonalar o'rnatilgach, Expo mosligini va haqiqiy runtime'ni tekshirish kerak.
-- Yetti AI namuna rasmi ilovaga joylandi. Ular real restoran fotosuratlari emas.
-- Bandlov va oldindan buyurtma lokal demo; doimiy saqlash keyingi bosqichda.
-  Restoran yoki oshxonaga haqiqiy xabar yuborilmaydi.
-- Qo'lda chizilgan wireframe va UML suratlari hali qo'shilmagan.
+Qo?lda chizilgan wireframe/user flow/UML suratlari, ilova skrinshoti va GitHub havolasi
+uchun docs/submission.md ro?yxatini bajaring. Bular va native tekshiruvlar hali qolgan.

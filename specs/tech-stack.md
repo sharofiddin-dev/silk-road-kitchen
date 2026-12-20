@@ -95,6 +95,25 @@ feature is implemented with an in-app React context draft and pure rule helpers.
 27 tests, TypeScript and web export pass; interaction/native checks remain pending.
 No new package was added. The test loader uses the existing TypeScript compiler.
 
+## Phase 5 decisions
+
+Dependency repair during Phase 5 validation: the user's npm log showed ERESOLVE
+from automatically selected Reanimated 4.8.1 requiring a newer React Native.
+The manifest now pins existing SDK dependencies to the installed Expo manifest:
+React Native 0.86.3, Reanimated 4.5.1 and Worklets 0.10.1. AsyncStorage is 2.2.0.
+These are compatibility constraints, not a completed installation. Run
+`npm install` in a network-enabled project terminal to update modules/lockfile,
+then repeat TypeScript, Expo compatibility and web checks.
+
+The user approved device-local persistent history with initial loading, explicit
+cancellation confirmation, retained cancelled records and retryable storage errors.
+Use the previously selected AsyncStorage, a versioned snapshot and serialized
+save-before-success updates. Do not overwrite corrupt data or treat read errors
+as empty history. Details: `specs/2026-12-20-my-bookings/requirements.md`.
+The user authorized starting the prepared feature files. Source is implemented
+and 44 pure/domain/fake-storage tests pass. AsyncStorage 2.2.0 installation is
+blocked in this environment; full TypeScript/web/runtime checks remain pending.
+
 ## Running the app
 - `npx expo start`, then scan the QR code with the Expo Go app,
   or press `w` to open the app in a web browser.
@@ -102,3 +121,12 @@ No new package was added. The test loader uses the existing TypeScript compiler.
 ## What we are not using
 - No backend server or database in the first version
 - No payment SDK, authentication provider, external restaurant API or analytics
+
+## Latest verification
+
+AsyncStorage 2.2.0, React Native 0.86.3, Reanimated 4.5.1 and Worklets 0.10.1
+are now installed with the lockfile updated. TypeScript, all 44 tests and static
+web export pass. Offline Expo SDK version checks pass. The AsyncStorage web API
+passed an isolated adapter integration probe. Real browser click/reload and
+Android/iPhone tests remain pending. Earlier installation-blocker notes above
+are historical, not the current dependency state.

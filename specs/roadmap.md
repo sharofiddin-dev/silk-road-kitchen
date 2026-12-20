@@ -22,18 +22,19 @@ and merged on its own.
 
 ## Phase 1 — Home screen
 - [x] Review `specs/2026-12-20-home-screen/` and approve it before coding
-- [ ] Create the Expo TypeScript app while preserving the starter documents
-- [ ] Remove the example code of the Expo template (`npm run reset-project`)
-- [ ] Tab bar with Home, Menu and My Bookings
-- [ ] Home screen as in `docs/wireframes/`: restaurant name, photo, opening
+- [x] Create the Expo TypeScript app while preserving the starter documents
+- [x] Keep app free of template examples (manual scaffold; no reset script needed)
+- [x] Tab bar with Home, Menu and My Bookings
+- [x] Home screen as in `docs/wireframes/`: restaurant name, approved sample photo, opening
       hours, "Book a table" and "View menu" buttons
-- [ ] Uzbek text, shared colours, large buttons and honest later-phase placeholders
-- [ ] TypeScript, web export and manual navigation checks; report device checks
+- [x] Uzbek text, shared colours and large buttons
+- [x] TypeScript and web export
+- [ ] Remaining device/layout acceptance checks
 
 ## Phase 2 — Menu
 - [x] Review and approve `specs/2026-12-20-menu/` before implementation
 - [x] Mock data for menu items, following the `MenuItem` class
-- [x] Menu screen grouped by category, with approved image placeholders, name and price in UZS
+- [x] Menu screen grouped by category, with local sample photos, name and price in UZS
 - [x] Dish details screen; known paths exported and unknown-ID message checked
 - [ ] User browser review, accessibility/layout checks and native testing
 - [x] Replace temporary image areas with user-approved AI sample photos
@@ -64,12 +65,15 @@ and merged on its own.
 - [ ] Manual browser/native checks and user acceptance
 
 ## Phase 5 — My Bookings
-- [ ] Write and approve this phase's three feature spec files
-- [ ] Add AsyncStorage persistence with loading and storage-error states
-- [ ] Display saved bookings and their references, status and dish summaries
-- [ ] Show a helpful empty state and a route to booking
-- [ ] Cancel a booking and release its table in the local availability model
-- [ ] Validate persistence after restart, cancellation and failed storage writes
+- [x] Review `specs/2026-12-20-my-bookings/`
+- [x] Write and approve this phase's three feature spec files
+- [x] Install AsyncStorage 2.2.0 and align existing Expo SDK dependency versions
+- [x] Add AsyncStorage persistence with loading and storage-error states
+- [x] Display saved bookings and their references, status and dish summaries
+- [x] Show a helpful empty state and a route to booking
+- [x] Cancel a booking and release its table in the local availability model
+- [x] Validate restore, cancellation and write failures in storage/adapter tests
+- [ ] Real browser reload/click checks and user acceptance
 - [ ] Run the full lab scenario on Android and iPhone; record actual results
 - [ ] Add required hand-drawn photos, app screenshot and GitHub submission link
 
